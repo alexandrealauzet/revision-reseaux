@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision réseaux électriques</title>
+<meta name="claude:search" content="Site de révision pour un devoir surveillé de réseaux électriques : réseaux triphasés, électronique de puissance, machines électriques, risques électriques et régimes de neutre. On y retourne des flashcards, on consulte un formulaire, des fiches méthodes et des exercices corrigés pas à pas. Mise en page bleue et blanche inspirée des couleurs des conducteurs électriques, avec un schéma de chaîne d'énergie en ouverture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15171c,#e8eaef);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e1e5ec,#272c36);--soft:light-dark(#f3f5f9,#161a22);--blue:light-dark(#1747b5,#1c3f94);--c1:light-dark(#1747b5,#8eaeff);--c2:light-dark(#8a4f2a,#e6a982);--c3:light-dark(#3b4250,#c3c9d4);--c4:light-dark(#5f6d00,#d0e044);--acc:#d4e000;--ok:light-dark(#0f7a43,#4fd18b);--warn:light-dark(#b4231a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0 0 .8em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;color:light-dark(#fff,#111);background:var(--c1)}
+.t1{background:var(--c1)}.t2{background:var(--c2)}.t3{background:var(--c3)}.t4{background:var(--c4)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#151a00}
+.view{display:none}.view.on{display:block}
+.katex{font-size:1.06em}
+sub{line-height:0;font-size:.75em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+#brand{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+#brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--blue) 0 50%,var(--acc) 50%)}
+#nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+#nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;color:var(--mut);min-height:44px;display:flex;align-items:center}
+#nav a:hover{color:var(--ink);background:var(--soft)}
+#nav a[aria-current=page]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -3px 0 var(--blue)}
+@media(max-width:760px){#top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}#nav{margin-left:0;width:100%}#brand{font-size:16px}}
+</style>
+<header id="top"><div class="wrap">
+  <a id="brand" href="#accueil"><i></i>Réseaux élec · DS</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#accueil">Accueil</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#formulaire">Formulaire</a>
+    <a href="#methodes">Méthodes</a>
+    <a href="#exercices">Exercices types</a>
+    <a href="#vingt">Viser 20/20</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<style>
+#hero{background:var(--blue);color:#fff}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:32px;align-items:center}
+#hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:14px}
+#hero p{color:#dbe4ff;font-size:17px;max-width:34em}
+#hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#hero .btn{border-color:#ffffff55;background:transparent;color:#fff}
+#hero .btn.acc{background:var(--acc);color:#151a00;border-color:var(--acc)}
+#chain{width:100%;height:auto;display:block}
+#chain a{cursor:pointer}
+#chain a:hover .bx,#chain a:focus .bx{fill:#ffffff26}
+#chain text{font-family:Inter,sans-serif;fill:#fff}
+#chain .lb{font-size:14px;font-weight:600}
+#chain .sm{font-size:12px;fill:#c9d6ff}
+#chain .ch{font-size:12px;font-weight:700;fill:#151a00}
+@media(max-width:900px){#hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-accueil">
+<div id="hero" class="band"><div class="wrap">
+  <div>
+    <h1>Réseaux électriques : tout pour le DS</h1>
+    <p>Les 4 chapitres du module, du réseau triphasé à la protection des personnes, en flashcards, formules, méthodes et exercices corrigés pas à pas.</p>
+    <p>Clique sur un bloc du schéma pour réviser ses flashcards.</p>
+    <div class="cta">
+      <a class="btn acc" href="#flashcards" style="text-decoration:none;display:inline-flex;align-items:center">Lancer les flashcards</a>
+      <a class="btn" href="#vingt" style="text-decoration:none;display:inline-flex;align-items:center">Les 5 réflexes du 20/20</a>
+    </div>
+  </div>
+  <svg id="chain" viewBox="0 0 760 430" role="img" aria-label="Chaîne d'énergie du cours : réseau et transformateur, redresseur, bus continu, onduleur, moteur asynchrone, hacheur et moteur à courant continu, protection par régime de neutre">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+    <!-- wires -->
+    <g stroke="#fff" stroke-width="2.5" fill="none">
+      <path d="M150 120H196" marker-end="url(#ar)"/>
+      <path d="M318 120H350"/><path d="M398 120H432" marker-end="url(#ar)"/>
+      <path d="M552 120H590" marker-end="url(#ar)"/>
+      <path d="M374 150V236" marker-end="url(#ar)"/>
+      <path d="M432 280H470" marker-end="url(#ar)"/>
+    </g>
+    <!-- Ch1 réseau -->
+    <a data-ch="1" href="#flashcards" tabindex="0" aria-label="Chapitre 1 : réseau et transformateur">
+      <rect class="bx" x="14" y="62" width="136" height="116" rx="14" fill="#ffffff12" stroke="#ffffff70" stroke-width="1.5"/>
+      <circle cx="68" cy="112" r="22" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="96" cy="112" r="22" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <text class="lb" x="82" y="160" text-anchor="middle">Réseau 3~</text>
+      <rect x="40" y="48" width="84" height="24" rx="12" fill="#d4e000"/><text class="ch" x="82" y="65" text-anchor="middle">Chapitre 1</text>
+    </a>
+    <!-- Ch2 redresseur -->
+    <a data-ch="2" href="#flashcards" tabindex="0" aria-label="Chapitre 2 : redresseur">
+      <rect class="bx" x="200" y="72" width="118" height="96" rx="12" fill="#ffffff12" stroke="#fff" stroke-width="2"/>
+      <path d="M200 168L318 72" stroke="#ffffff90" stroke-width="1.5"/>
+      <text x="226" y="104" font-size="24" fill="#fff">~</text><text x="284" y="152" font-size="24" fill="#fff">=</text>
+      <text class="lb" x="259" y="194" text-anchor="middle">Redresseur</text>
+      <text class="sm" x="259" y="211" text-anchor="middle">AC → DC</text>
+    </a>
+    <!-- bus DC capacitor -->
+    <g stroke="#fff" stroke-width="3"><path d="M352 106H396M352 134H396"/></g>
+    <text class="sm" x="374" y="92" text-anchor="middle">bus DC</text>
+    <!-- Ch2 onduleur -->
+    <a data-ch="2" href="#flashcards" tabindex="0" aria-label="Chapitre 2 : onduleur MLI">
+      <rect class="bx" x="434" y="72" width="118" height="96" rx="12" fill="#ffffff12" stroke="#fff" stroke-width="2"/>
+      <path d="M434 168L552 72" stroke="#ffffff90" stroke-width="1.5"/>
+      <text x="458" y="106" font-size="24" fill="#fff">=</text><text x="520" y="152" font-size="24" fill="#fff">~</text>
+      <text class="lb" x="493" y="194" text-anchor="middle">Onduleur MLI</text>
+      <text class="sm" x="493" y="211" text-anchor="middle">DC → AC</text>
+      <rect x="452" y="48" width="84" height="24" rx="12" fill="#d4e000"/><text class="ch" x="494" y="65" text-anchor="middle">Chapitre 2</text>
+    </a>
+    <!-- Ch3 MAS -->
+    <a data-ch="3" href="#flashcards" tabindex="0" aria-label="Chapitre 3 : moteur asynchrone">
+      <circle class="bx" cx="652" cy="120" r="58" fill="#ffffff12" stroke="#fff" stroke-width="2.5"/>
+      <text x="652" y="118" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">M</text>
+      <text x="652" y="144" text-anchor="middle" font-size="18" fill="#fff">3~</text>
+      <text class="lb" x="652" y="200" text-anchor="middle">Moteur asynchrone</text>
+      <rect x="610" y="38" width="84" height="24" rx="12" fill="#d4e000"/><text class="ch" x="652" y="55" text-anchor="middle">Chapitre 3</text>
+    </a>
+    <!-- Ch2 hacheur -->
+    <a data-ch="2" href="#flashcards" tabindex="0" aria-label="Chapitre 2 : hacheur">
+      <rect class="bx" x="316" y="238" width="116" height="84" rx="12" fill="#ffffff12" stroke="#fff" stroke-width="2"/>
+      <path d="M316 322L432 238" stroke="#ffffff90" stroke-width="1.5"/>
+      <text x="338" y="268" font-size="24" fill="#fff">=</text><text x="400" y="312" font-size="24" fill="#fff">=</text>
+      <text class="lb" x="374" y="344" text-anchor="middle">Hacheur  α·E</text>
+    </a>
+    <!-- Ch3 MCC -->
+    <a data-ch="3" href="#flashcards" tabindex="0" aria-label="Chapitre 3 : moteur à courant continu">
+      <circle class="bx" cx="514" cy="280" r="40" fill="#ffffff12" stroke="#fff" stroke-width="2.5"/>
+      <text x="514" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">M</text>
+      <text x="514" y="300" text-anchor="middle" font-size="18" fill="#fff">=</text>
+      <text class="lb" x="514" y="344" text-anchor="middle">MCC</text>
+    </a>
+    <!-- Ch4 protection -->
+    <a data-ch="4" href="#flashcards" tabindex="0" aria-label="Chapitre 4 : risques électriques et régimes de neutre">
+      <path d="M652 178V392H600" stroke="#d4e000" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+      <path d="M82 178V392H140" stroke="#d4e000" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+      <rect class="bx" x="140" y="362" width="460" height="58" rx="14" fill="#ffffff12" stroke="#d4e000" stroke-width="2"/>
+      <g stroke="#d4e000" stroke-width="3"><path d="M176 384V398M162 398H190M167 405H185M172 412H180"/></g>
+      <text class="lb" x="208" y="388">Protection : TT · TN · IT, DDR</text>
+      <text class="sm" x="208" y="407">Chapitre 4 · risques électriques et régimes de neutre</text>
+    </a>
+  </svg>
+</div></div>
+
+<style>
+#home .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.pbar{margin:0 0 16px}
+.pbar .row{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:6px}
+.pbar .trk{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
+.pbar .ok{background:var(--ok)}.pbar .ag{background:var(--warn);opacity:.75}
+.plan{list-style:none;padding:0;margin:0;counter-reset:s}
+.plan li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.plan b{font-family:Archivo,sans-serif;font-size:20px;color:var(--c1)}
+.plan span{display:block}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-top:20px}
+@media(max-width:800px){#home .grid{grid-template-columns:1fr}}
+</style>
+<div id="home" class="band"><div class="wrap grid">
+  <div>
+    <h2>Ta progression</h2>
+    <p class="mut">Vert : cartes que tu savais. Rouge : à revoir. Enregistré dans ce navigateur.</p>
+    <div id="progress"></div>
+    <button class="btn" id="resetAll" type="button">Remettre la progression à zéro</button>
+  </div>
+  <div>
+    <h2>Plan express : 90 minutes</h2>
+    <ol class="plan">
+      <li><b>15 min</b><span><strong>Formulaire</strong> : lis-le une fois en entier, chapitre par chapitre, en cachant la formule avec ta main.</span></li>
+      <li><b>25 min</b><span><strong>Flashcards</strong> : un passage complet, puis un second avec « Seulement à revoir ».</span></li>
+      <li><b>15 min</b><span><strong>Méthodes</strong> : relis les étapes des fiches MAS, MCC, Boucherot et régimes de neutre, ce sont les plus rentables.</span></li>
+      <li><b>30 min</b><span><strong>Exercices types</strong> : 4 exercices, un par chapitre, en cherchant seul avant chaque étape de correction.</span></li>
+      <li><b>5 min</b><span><strong>Viser 20/20</strong> : la check-list avant de rendre ta copie.</span></li>
+    </ol>
+    <p class="note">Chapitre 1 : le cours n'était pas fourni, son contenu est construit à partir du TD n°1 (formules classiques du triphasé). Chapitres 2 à 4 : cours + TD.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<style>
+#v-flashcards .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+#fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+#fcbar label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font-weight:500}
+#fcbar input{width:20px;height:20px;accent-color:var(--blue)}
+#count{font-family:Archivo,sans-serif;font-size:20px;margin-left:auto}
+#stage{perspective:1600px;max-width:860px;margin:0 auto}
+#card{display:grid;cursor:pointer;transition:transform .5s;transform-style:preserve-3d;position:relative}
+#card.flip{transform:rotateY(180deg)}
+#card .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:clamp(22px,4vw,40px);min-height:320px;display:flex;flex-direction:column}
+#card .front{background:var(--blue);color:#fff}
+#card .back{background:var(--soft);border:2px solid var(--line);transform:rotateY(180deg)}
+#card .q{font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.2;margin:auto 0}
+#card .a{font-size:clamp(17px,2vw,20px);line-height:1.6;margin:auto 0}
+#card .hint{font-size:14px;opacity:.8;margin-top:16px}
+#card .front .tag{background:var(--acc);color:#151a00;align-self:flex-start}
+#card .back .tag{align-self:flex-start}
+#grade{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:10px;max-width:860px;margin:16px auto 0}
+#grade .btn{width:100%}
+#grade #bad{border-color:var(--warn);color:var(--warn)}
+#keys{max-width:860px;margin:10px auto 0;font-size:14px;color:var(--mut);text-align:center}
+#empty{display:none;max-width:860px;margin:0 auto;padding:40px;border-radius:20px;background:var(--soft);text-align:center}
+@media(max-width:560px){#grade{grid-template-columns:1fr 1fr}#grade #prev{order:3}#grade #next{order:4}}
+</style>
+<section class="view" id="v-flashcards"><div class="band"><div class="wrap">
+  <div class="head"><h2>Flashcards</h2><p class="mut">Clique sur la carte pour la retourner, puis note-toi honnêtement.</p></div>
+  <div class="chips" id="fcChips"></div>
+  <div id="fcbar">
+    <label><input type="checkbox" id="onlyAgain"> Seulement à revoir</label>
+    <label><input type="checkbox" id="hideKnown"> Masquer celles que je sais</label>
+    <button class="btn" id="shuffle" type="button">Mélanger</button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <div id="empty"><h3>Rien à afficher ici</h3><p class="mut">Aucune carte ne correspond aux filtres. Décoche une option ou change de chapitre.</p></div>
+  <div id="stage">
+    <div id="card" tabindex="0" role="button" aria-label="Retourner la carte">
+      <div class="face front"><span class="tag" id="fTag"></span><div class="q" id="fQ"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+      <div class="face back"><span class="tag" id="bTag"></span><div class="a" id="bA"></div></div>
+    </div>
+  </div>
+  <div id="grade">
+    <button class="btn" id="prev" type="button" aria-label="Carte précédente">←</button>
+    <button class="btn" id="bad" type="button">À revoir</button>
+    <button class="btn acc" id="good" type="button">Je savais</button>
+    <button class="btn" id="next" type="button" aria-label="Carte suivante">→</button>
+  </div>
+  <p id="keys">Clavier : Espace retourne · 1 à revoir · 2 je savais · flèches pour naviguer</p>
+</div></div></section>
+
+<!-- ============ FORMULAIRE ============ -->
+<style>
+#fmTools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+#fmSearch{flex:1 1 260px;min-height:48px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fmch{margin-top:28px}
+.fmch>h3{display:flex;align-items:center;gap:10px;font-size:24px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.fmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.fm{padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.fm .n{font-weight:600;font-size:15px}
+.fm .f{overflow-x:auto;padding:4px 0}
+.fm .f .katex-display{margin:.3em 0;text-align:left}
+.fm .f .katex-display>.katex{text-align:left}
+.fm .x{font-size:14px;color:var(--mut)}
+</style>
+<section class="view" id="v-formulaire"><div class="band"><div class="wrap">
+  <h2>Formulaire</h2>
+  <p class="mut">Toutes les relations à connaître par cœur, avec l'unité et le piège à éviter. Tape un mot pour filtrer (ex. « glissement », « DDR », « triangle »).</p>
+  <div id="fmTools"><input id="fmSearch" type="search" placeholder="Rechercher une formule…" aria-label="Rechercher une formule"></div>
+  <div class="chips" id="fmChips"></div>
+  <div id="fmOut"></div>
+</div></div></section>
+
+<script type="text/plain" id="fm-data">
+1@@Tension composée / simple@@U=\sqrt3\,V@@230/400 V : V = 230 V entre phase et neutre, U = 400 V entre phases.
+1@@Puissance active (triphasé équilibré)@@P=\sqrt3\,U\,I\cos\varphi@@En W. U composée, I en ligne, quel que soit le couplage.
+1@@Puissance réactive (triphasé)@@Q=\sqrt3\,U\,I\sin\varphi=P\tan\varphi@@En var. Q > 0 inductif, Q < 0 capacitif.
+1@@Puissance apparente@@S=\sqrt3\,U\,I=\sqrt{P^2+Q^2}@@En VA. En monophasé : S = U I.
+1@@Monophasé@@P=UI\cos\varphi\quad Q=UI\sin\varphi@@Facteur de puissance k = P/S = cos φ en sinusoïdal.
+1@@Couplage étoile (Y)@@I=J,\quad \text{récepteur sous } V@@P = 3 V J cos φ. Lampes 230 V sur réseau 230/400 V → étoile.
+1@@Couplage triangle (Δ)@@I=\sqrt3\,J,\quad \text{récepteur sous } U@@P = 3 U J cos φ. Mêmes récepteurs : P<sub>Δ</sub> = 3 P<sub>Y</sub>.
+1@@Boucherot@@P_t=\sum P_i,\quad Q_t=\sum Q_i,\quad S_t=\sqrt{P_t^2+Q_t^2}@@Jamais additionner les S ni les courants de récepteurs déphasés.
+1@@Courant en ligne global@@I=\frac{S_t}{\sqrt3\,U}\qquad k=\frac{P_t}{S_t}@@Monophasé : I = S<sub>t</sub> / U.
+1@@Puissance réactive à compenser@@Q_C=P\,(\tan\varphi-\tan\varphi')@@P ne change pas quand on ajoute des condensateurs.
+1@@Condensateur, monophasé@@C=\frac{Q_C}{\omega U^2}\qquad \omega=2\pi f@@Attention à f : 400 Hz dans les réseaux avion.
+1@@Condensateurs triphasés en triangle@@C=\frac{Q_C}{3\,\omega\,U^2}@@En étoile : C = Q<sub>C</sub>/(3ωV²), 3 fois plus de µF.
+1@@Transformateur@@m=\frac{U_2}{U_1}=\frac{N_2}{N_1},\qquad I_1=m\,I_2@@La fréquence est conservée. m < 1 : abaisseur.
+1@@Ligne triphasée@@P_{\ell}=3RI^2,\qquad Q_{\ell}=3L\omega I^2@@Puis U<sub>D</sub> = S<sub>D</sub> / (√3 I) au départ.
+2@@Pont de Graëtz (diodes)@@\langle v_S\rangle=\frac{2V\sqrt2}{\pi}\approx0{,}9\,V@@V efficace d'entrée. k = 2√2/π ≈ 0,90 avec courant lissé.
+2@@Pont tout thyristor@@\langle u_c\rangle=\frac{2V\sqrt2}{\pi}\cos\psi@@ψ > π/2 : tension moyenne négative, onduleur assisté. I réseau efficace = I<sub>C</sub>.
+2@@Pont mixte@@\langle u_c\rangle=\frac{V\sqrt2}{\pi}(1+\cos\psi),\quad I=I_C\sqrt{\tfrac{\pi-\psi}{\pi}}@@Toujours ≥ 0 : non réversible.
+2@@Puissances d'un redresseur@@P=\langle u_c\rangle\,I_C,\qquad S=V\,I,\qquad k=\frac{P}{S}@@I : valeur efficace du courant pris au réseau.
+2@@Hacheur série@@\langle u\rangle=\alpha\,E,\qquad \alpha=\frac{t_{on}}{T},\quad f=\frac1T@@Méthode des aires : aire d'une période / T.
+2@@Hacheur sur MCC@@\alpha E=R\langle i\rangle+E'\qquad(\langle u_L\rangle=0)@@Puis N = E'/k pour la vitesse.
+2@@Ondulation et moyenne du courant@@\Delta I=I_M-I_m,\qquad \langle i\rangle=\frac{I_M+I_m}{2}@@Valable pour un courant triangulaire (charge très inductive).
+2@@Harmonique@@f_n=n\,f@@Rang n = f<sub>n</sub> / f. La MLI repousse les harmoniques vers la fréquence de découpage.
+3@@FEM de la MCC@@E=K\Phi\Omega=k\Omega@@Ω en rad/s. Flux constant → E proportionnelle à la vitesse.
+3@@Induit en moteur@@U=E+RI@@Génératrice : U = E − RI. Démarrage : E = 0 donc U<sub>D</sub> = R I<sub>D</sub>.
+3@@Couples de la MCC@@T_{em}=\frac{EI}{\Omega}=kI,\qquad T_u=T_{em}-T_p=\frac{P_u}{\Omega}@@Le même k (V·s/rad = N·m/A) dans E et T<sub>em</sub>.
+3@@Vitesse angulaire@@\Omega=2\pi n=\frac{2\pi N}{60}@@n en tr/s, N en tr/min. Erreur la plus fréquente du DS.
+3@@Bilan MCC excitation séparée@@P_{abs}=UI+u_ei_e,\quad P_{em}=EI,\quad P_u=T_u\Omega@@Pertes : RI², u<sub>e</sub> i<sub>e</sub>, pertes fer + méca (« constantes »).
+3@@Rendement@@\eta=\frac{P_u}{P_{abs}}=\frac{P_u}{P_u+\sum\text{pertes}}@@Toujours < 1 : sinon erreur de bilan.
+3@@MCC série@@T_{em}=K'I^2,\qquad U=(R+r)I+E@@Fort couple au démarrage, emballement à vide.
+3@@Vitesse de synchronisme (Ferraris)@@n_s=\frac{f}{p}\ (\text{tr/s}),\qquad N_s=\frac{60f}{p}\ (\text{tr/min})@@p = paires de pôles. 50 Hz : 3000, 1500, 1000, 750 tr/min.
+3@@Glissement@@g=\frac{n_s-n}{n_s}=\frac{\Omega_s-\Omega}{\Omega_s}@@Nominal : 1 à 6 %. Génératrice hypersynchrone : g < 0.
+3@@Puissance absorbée MAS@@P_{abs}=\sqrt3\,U\,I\cos\varphi@@Avec U et I de la ligne (pas ceux d'un enroulement).
+3@@Puissance transmise au rotor@@P_{tr}=P_{abs}-p_{js}-p_{fs}=T_{em}\,\Omega_s@@Le couple électromagnétique « voit » la vitesse de synchronisme.
+3@@Pertes Joule rotor@@p_{jr}=g\,P_{tr}@@Et P<sub>méca</sub> = (1 − g) P<sub>tr</sub> = T<sub>em</sub> Ω.
+3@@Pertes Joule stator@@p_{js}=3R_{ph}I^2=\tfrac32 R_{\text{entre phases}}I^2@@Étoile : R mesurée entre phases = 2 R<sub>ph</sub>.
+3@@FEM d'un alternateur@@E=K_p\,N\,f\,\hat\phi@@Augmente avec l'excitation (flux) et avec la vitesse (f = p n).
+3@@Alternateur, puissance fournie@@P_u=\sqrt3\,U\,I\cos\varphi@@P<sub>abs</sub> = T Ω + U<sub>e</sub> I<sub>e</sub> (entraînement + excitation).
+3@@Variateur U/f constant@@\frac{U}{f}=\text{cste}\ \Rightarrow\ U'=U\frac{f'}{f}@@La caractéristique T(n) se translate parallèlement.
+4@@Courant dans le corps@@I=\frac{U}{R_{corps}}@@Additionner les résistances du trajet. Pieds nus : jambes en parallèle.
+4@@Seuil d'un DDR@@|I_P-I_N|\ge I_{\Delta n}@@30 mA protège les personnes, 300 mA protège contre l'incendie.
+4@@Résistance maximale pour que le DDR coupe@@R_{0,max}=\frac{V}{I_{\Delta n}}=\frac{230}{0{,}03}\approx7{,}7\ \text{k}\Omega@@Au-delà, le courant de fuite est trop faible pour faire déclencher.
+4@@Courant de défaut en TT@@I_d=\frac{V}{R_N+R_A}@@R<sub>N</sub> terre du neutre, R<sub>A</sub> terre des masses. Quelques ampères seulement.
+4@@Tension de contact en TT@@U_C=R_A\,I_d@@Dangereuse si U<sub>C</sub> > U<sub>L</sub> = 50 V (locaux secs).
+4@@Courant de défaut en TN@@I_d=\frac{V}{Z_{boucle}}\ \ (\text{kA})@@Court-circuit phase–PE : coupé par disjoncteur ou fusible.
+4@@Calibre d'une protection@@I_{emploi}=\frac{P}{\sqrt3\,U\cos\varphi}\le I_n@@Prendre le calibre normalisé juste au-dessus.
+</script>
+
+<!-- ============ METHODES ============ -->
+<style>
+#v-methodes .mch{margin-top:30px}
+#v-methodes .mch>h3{display:flex;align-items:center;gap:10px;font-size:24px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.meth{border-bottom:1px solid var(--line)}
+.meth summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;position:relative;min-height:44px}
+.meth summary::-webkit-details-marker{display:none}
+.meth summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:300;color:var(--mut)}
+.meth[open] summary::after{content:"–"}
+.meth summary b{display:block;font-family:Archivo,sans-serif;font-size:19px;font-weight:600}
+.meth summary span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.mbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:4px 0 24px}
+.mbody ol{margin:0;padding-left:22px}
+.mbody ol li{margin-bottom:8px;padding-left:4px}
+.ex1,.trap{border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:15px}
+.ex1{background:var(--soft)}
+.ex1 strong,.trap strong{display:block;margin-bottom:4px}
+.trap{border:1.5px solid var(--warn)}
+.trap strong{color:var(--warn)}
+@media(max-width:820px){.mbody{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-methodes"><div class="band"><div class="wrap">
+  <h2>Fiches méthodes</h2>
+  <p class="mut">Chaque fiche dit quand l'utiliser, les étapes dans l'ordre, un exemple éclair et le piège classique. Ouvre une fiche, lis les étapes, puis essaie l'exemple sans regarder.</p>
+  <div class="chips" id="mChips"></div>
+
+  <div class="mch" data-ch="1"><h3><span class="tag t1">Ch.1</span> Réseaux et puissances</h3>
+    <details class="meth"><summary><b>Bilan de puissances par Boucherot</b><span>Quand plusieurs récepteurs sont sur le même réseau et qu'on demande I total ou cos φ global.</span></summary>
+      <div class="mbody"><ol>
+        <li>Fais un tableau : une ligne par récepteur, colonnes P, Q (et cos φ, tan φ).</li>
+        <li>Calcule P absorbée de chaque récepteur. Pour un moteur, \(P_a=P_u/\eta\) (ne confonds pas utile et absorbée).</li>
+        <li>Calcule \(Q=P\tan\varphi\) : signe + pour un inductif, 0 pour une résistance ou des LED, − pour un condensateur.</li>
+        <li>Additionne : \(P_t=\sum P\), \(Q_t=\sum Q\). Puis \(S_t=\sqrt{P_t^2+Q_t^2}\).</li>
+        <li>Conclus : \(I=S_t/(\sqrt3U)\) en triphasé (\(S_t/U\) en mono), \(k=P_t/S_t\).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD1 ex.8)</strong>Moteur 8 kW utile, η = 0,85, cos φ = 0,8 + 60 lampes de 100 W, réseau 380 V. \(P_a=9412\) W, \(Q=7059\) var, \(P_t=15\,412\) W, \(S_t=16\,951\) VA → I = 25,8 A, k = 0,91.</div>
+        <div class="trap"><strong>Piège</strong>Additionner les S ou les courants de chaque récepteur : faux dès qu'ils n'ont pas le même cos φ.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Relever le facteur de puissance</b><span>On veut passer de cos φ à cos φ' avec des condensateurs.</span></summary>
+      <div class="mbody"><ol>
+        <li>Avec Boucherot, obtiens \(P_t\) et \(Q_t\) avant compensation.</li>
+        <li>Réactif voulu : \(Q'=P_t\tan\varphi'\) (P ne change pas).</li>
+        <li>Les condensateurs doivent fournir \(Q_C=Q_t-Q'\).</li>
+        <li>Choisis la formule selon le montage : mono \(C=Q_C/(\omega U^2)\), triangle \(C=Q_C/(3\omega U^2)\), étoile \(C=Q_C/(3\omega V^2)\).</li>
+        <li>Vérifie l'ordre de grandeur : quelques µF à quelques centaines de µF.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD1 ex.9)</strong>\(P_t=14\) kW, \(Q_t=16\,762\) var, cible 0,8 → \(Q'=10\,500\) var, \(Q_C=6262\) var, triangle sous 380 V, 50 Hz : C ≈ 46 µF.</div>
+        <div class="trap"><strong>Piège</strong>Oublier le 3 en triphasé, ou prendre f = 50 Hz pour un réseau avion à 400 Hz.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Étoile ou triangle : courants et puissances</b><span>Récepteurs identiques (impédance Z, cos φ) à coupler sur un réseau.</span></summary>
+      <div class="mbody"><ol>
+        <li>Identifie la tension aux bornes d'UN récepteur : V en étoile, U en triangle.</li>
+        <li>Courant dans un récepteur : \(J=\dfrac{\text{tension récepteur}}{Z}\).</li>
+        <li>Courant en ligne : \(I=J\) (étoile) ou \(I=\sqrt3J\) (triangle).</li>
+        <li>Puissances : \(P=3\times(\text{tension récepteur})\times J\cos\varphi\), idem avec sin φ pour Q.</li>
+        <li>Contrôle : \(P_\Delta/P_Y=3\).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD1 ex.5)</strong>Z = 50 Ω, cos φ = 0,8 sur 115/200 V. Triangle : J = 4 A, I = 6,93 A, P = 1920 W. Étoile : J = I = 2,3 A, P = 635 W. Rapport ≈ 3.</div>
+        <div class="trap"><strong>Piège</strong>Mettre U aux bornes d'un récepteur en étoile.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Chute de tension dans une ligne</b><span>On connaît la tension à l'arrivée et on demande celle au départ.</span></summary>
+      <div class="mbody"><ol>
+        <li>Courant en ligne à partir du récepteur : \(I=P/(\sqrt3U_A\cos\varphi)\).</li>
+        <li>Ligne : \(P_\ell=3RI^2\), \(Q_\ell=3L\omega I^2\).</li>
+        <li>Récepteur : \(Q=P\tan\varphi\).</li>
+        <li>Boucherot sur {ligne + récepteur} → \(P_D,Q_D,S_D\).</li>
+        <li>\(U_D=S_D/(\sqrt3I)\) (le même I traverse ligne et récepteur).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD1 ex.11)</strong>4,2 MW, cos φ = 0,938, 20 kV : I = 129 A, P_ℓ = 122 kW, Q_ℓ = 176 kvar, S<sub>D</sub> = 4,65 MVA → U<sub>D</sub> ≈ 20,8 kV.</div>
+        <div class="trap"><strong>Piège</strong>Faire U<sub>D</sub> = U<sub>A</sub> + R I : on ne soustrait pas des tensions déphasées algébriquement.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Transformateur et oscillogramme</b><span>Rapport de transformation, nombre de spires, lecture d'un relevé.</span></summary>
+      <div class="mbody"><ol>
+        <li>\(m=U_2/U_1\) avec les valeurs efficaces.</li>
+        <li>\(N_1=N_2/m\) ; tension au secondaire pour une autre entrée : \(U_2=mU_1\).</li>
+        <li>La fréquence du secondaire est celle du primaire.</li>
+        <li>À l'oscillo : compte les divisions crête et période, multiplie par les calibres. Efficace = \(U_{max}/\sqrt2\).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD1 ex.3)</strong>400 V → 24 V : m = 0,06, N₁ = 50/0,06 ≈ 833 spires, sous 230 V le secondaire donne 13,8 V.</div>
+        <div class="trap"><strong>Piège</strong>Lire la valeur crête et l'annoncer comme valeur efficace.</div>
+      </div></div></details>
+  </div>
+
+  <div class="mch" data-ch="2"><h3><span class="tag t2">Ch.2</span> Électronique de puissance</h3>
+    <details class="meth"><summary><b>Choisir et justifier les interrupteurs</b><span>Identifier les cellules, la nature des sources, les réversibilités.</span></summary>
+      <div class="mbody"><ol>
+        <li>Nature de chaque source : tension (réseau, batterie, condensateur) ou courant (bobine, MCC, source de tension + L en série).</li>
+        <li>Rappelle les règles : pas de court-circuit d'une source de tension, pas d'ouverture d'une source de courant.</li>
+        <li>Repère les cellules : 2 interrupteurs reliés au même point, à commandes complémentaires.</li>
+        <li>Pour chaque interrupteur : signe du courant (uni ou bidirectionnel), signe de la tension bloquée, commande nécessaire → diode, thyristor, transistor + diode antiparallèle.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD2 ex.2)</strong>Si S est en parallèle avec la charge et lisse la tension, c'est un condensateur → source de tension. Les deux interrupteurs ne peuvent pas être fermés ensemble (court-circuit de S) ni ouverts ensemble (ouverture de la source de courant) : commandes complémentaires.</div>
+        <div class="trap"><strong>Piège</strong>Dire « une diode se commande » : elle est imposée par le circuit.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Ponts redresseurs : moyenne, puissances, facteur de puissance</b><span>Graëtz, tout thyristor, mixte, courant lissé I<sub>C</sub>.</span></summary>
+      <div class="mbody"><ol>
+        <li>Choisis la bonne formule de \(\langle u_c\rangle\) selon le pont (voir formulaire) et calcule-la (V efficace, ψ en radians ou cos en degrés).</li>
+        <li>Puissance active côté charge : \(P=\langle u_c\rangle I_C\) (courant parfaitement lissé).</li>
+        <li>Courant efficace en ligne : \(I=I_C\) (tout thyristor, créneau ±I<sub>C</sub>), \(I=I_C\sqrt{(\pi-\psi)/\pi}\) (mixte).</li>
+        <li>\(S=V\,I\) puis \(k=P/S\).</li>
+        <li>Réversibilité : tout thyristor oui (si ψ > π/2, \(\langle u_c\rangle<0\)) ; mixte non.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD2 ex.3)</strong>V = 200 V, ψ = π/3, I<sub>C</sub> = 40 A : ⟨u<sub>c</sub>⟩ = 90 V, P = 3,6 kW, I = 40 A, S = 8 kVA, k = 0,45.</div>
+        <div class="trap"><strong>Piège</strong>Prendre S = ⟨u<sub>c</sub>⟩ × I<sub>C</sub> : S se calcule côté réseau, avec V et I efficaces.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Hacheur : de l'oscillogramme à la vitesse du moteur</b><span>Lecture de α, f, ΔI puis loi des mailles en valeurs moyennes.</span></summary>
+      <div class="mbody"><ol>
+        <li>Sur u : T = durée d'une période, α = durée à E (ou V₀) / T, f = 1/T.</li>
+        <li>Sur i : \(\Delta I=I_M-I_m\), \(\langle i\rangle=(I_M+I_m)/2\).</li>
+        <li>Moyenne de u : \(\langle u\rangle=\alpha V_0\).</li>
+        <li>Maille en moyenne : \(\langle u\rangle=R\langle i\rangle+\langle u_L\rangle+E\) avec \(\langle u_L\rangle=0\).</li>
+        <li>D'où E, puis la vitesse avec la relation E = k N donnée.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD2 ex.4)</strong>α = 0,6, V₀ = 220 V, 16 A → 26 A : ⟨i⟩ = 21 A, ⟨u⟩ = 132 V, E = 111 V, N = 111/0,153 ≈ 725 tr/min.</div>
+        <div class="trap"><strong>Piège</strong>Mesurer α sur la courbe du courant au lieu de la tension.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Onduleur : séquences, mesures, harmoniques</b><span>Tracer u<sub>c</sub>, choisir l'appareil, comparer commande décalée et MLI.</span></summary>
+      <div class="mbody"><ol>
+        <li>Pour chaque intervalle, regarde quels interrupteurs sont fermés : une diagonale du pont fermée → u<sub>c</sub> = +E ; l'autre diagonale → u<sub>c</sub> = −E. Jamais deux interrupteurs d'un même bras fermés ensemble (court-circuit de E).</li>
+        <li>Valeur efficace d'un signal non sinusoïdal : multimètre <strong>AC+DC TRMS</strong>, en parallèle.</li>
+        <li>Voltmètre en DC sur un signal alternatif symétrique → 0 V (il mesure la moyenne).</li>
+        <li>Harmoniques : lis f<sub>n</sub> sur le spectre, rang \(n=f_n/f\).</li>
+        <li>MLI : harmoniques rejetés en haute fréquence → filtrés par l'inductance du moteur → courant quasi sinusoïdal.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD2 ex.6)</strong>Le technicien lit 0 V : il a mis le multimètre en position DC, qui donne la valeur moyenne, nulle pour un créneau ±230 V.</div>
+        <div class="trap"><strong>Piège</strong>Brancher un voltmètre en série, ou oublier la masse commune de l'oscilloscope.</div>
+      </div></div></details>
+  </div>
+
+  <div class="mch" data-ch="3"><h3><span class="tag t3">Ch.3</span> Machines électriques</h3>
+    <details class="meth"><summary><b>MCC : les 4 équations qui résolvent tout</b><span>Démarrage, vitesse, couple, variation de charge.</span></summary>
+      <div class="mbody"><ol>
+        <li>Dessine le schéma équivalent de l'induit : U, I, E, R (convention récepteur pour le moteur).</li>
+        <li>Écris : \(U=E+RI\), \(E=k\Omega\), \(T_{em}=kI\), \(\Omega=2\pi N/60\).</li>
+        <li>Si k n'est pas donné : \(k=E/\Omega\) sur la caractéristique (pente) ou à partir d'un point nominal.</li>
+        <li>Démarrage : Ω = 0 → \(U_D=RI_D\), avec \(I_D=T_R/k\) pour décoller.</li>
+        <li>Charge qui change : nouveau couple → nouveau I = T/k → nouvel E ou nouveau U selon ce qu'on garde constant.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD3 ex.2)</strong>k = 1,5 V·s/rad, T = 45 N·m → I = 30 A ; 1500 tr/min → E = 235,6 V ; U = 235,6 + 0,5 × 30 ≈ 250 V.</div>
+        <div class="trap"><strong>Piège</strong>Utiliser N en tr/min dans E = kΩ.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Bilan des puissances (MCC ou alternateur)</b><span>Rendement, puissance utile, pertes manquantes.</span></summary>
+      <div class="mbody"><ol>
+        <li>Dessine le diagramme en flèche : P<sub>abs</sub> à gauche, P<sub>u</sub> à droite, chaque perte qui part vers le bas.</li>
+        <li>MCC : \(P_{abs}=UI+u_ei_e\) → \(-u_ei_e-RI^2\) → \(P_{em}=EI\) → \(-p_{fer}-p_{méca}\) → \(P_u\).</li>
+        <li>Alternateur : P<sub>u</sub> = √3 U I cos φ ; pertes = méca + fer + Joule stator + Joule rotor + pertes supplémentaires.</li>
+        <li>\(\eta=P_u/P_{abs}\) ; vérifie que η < 1 et cohérent avec la plaque.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD3 ex.1)</strong>P<sub>abs</sub> = 600 × 1500 + 600 × 30 = 918 kW ; Joule = 27 + 18 = 45 kW ; constantes 27 kW → P<sub>u</sub> = 846 kW, η = 92 %.</div>
+        <div class="trap"><strong>Piège</strong>Oublier la puissance de l'inducteur dans P<sub>abs</sub> (excitation séparée).</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Lire la plaque signalétique d'une MAS</b><span>Couplage, paires de pôles, glissement, P<sub>a</sub>, η, couple.</span></summary>
+      <div class="mbody"><ol>
+        <li>Couplage : la petite tension de la plaque = tension d'un enroulement. = U réseau → triangle ; = V réseau → étoile.</li>
+        <li>p : vitesse de synchronisme juste au-dessus de la vitesse nominale (1465 → 1500 → p = 2).</li>
+        <li>\(g=(N_s-N)/N_s\).</li>
+        <li>\(P_a=\sqrt3UI\cos\varphi\) avec le courant correspondant au couplage choisi.</li>
+        <li>\(\eta=P_u/P_a\) (P sur la plaque = puissance utile) ; \(T_u=P_u/\Omega\).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD3 ex.6)</strong>400/690 V sur 230/400 V → triangle, I = 33 A. P<sub>a</sub> = √3 × 400 × 33 × 0,79 = 18,06 kW, η = 88,6 %, T<sub>u</sub> = 104 N·m, g = 2,33 %.</div>
+        <div class="trap"><strong>Piège</strong>Prendre la puissance de la plaque pour la puissance absorbée.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>MAS : bilan et pertes rotor</b><span>Quand on te donne g et P<sub>u</sub> et qu'on demande p<sub>jr</sub> ou P<sub>tr</sub>.</span></summary>
+      <div class="mbody"><ol>
+        <li>Écris la chaîne : P<sub>a</sub> → (p<sub>js</sub>, p<sub>fs</sub>) → P<sub>tr</sub> → (p<sub>jr</sub> = g P<sub>tr</sub>) → P<sub>m</sub> → (p<sub>méca</sub>) → P<sub>u</sub>.</li>
+        <li>Si pertes méca négligées : \(P_u=(1-g)P_{tr}\) donc \(P_{tr}=P_u/(1-g)\).</li>
+        <li>\(p_{jr}=gP_{tr}\).</li>
+        <li>\(p_{js}=P_a-P_{tr}\) si pertes fer négligées.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (TD3 ex.7)</strong>P<sub>u</sub> = 260 kW, g = 0,5 % : P<sub>tr</sub> = 261,3 kW, p<sub>jr</sub> = 1,31 kW. Sur 7 h/jour, 365 jours : ≈ 3,3 MWh économisés par an avec un moteur synchrone.</div>
+        <div class="trap"><strong>Piège</strong>Écrire p<sub>jr</sub> = g P<sub>a</sub>.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Point de fonctionnement et variateur U/f</b><span>Tracer la caractéristique utile, la décaler, trouver f' et U'.</span></summary>
+      <div class="mbody"><ol>
+        <li>Partie utile = droite passant par (N<sub>s</sub>, 0) et (N<sub>n</sub>, T<sub>n</sub>).</li>
+        <li>Point de fonctionnement = intersection avec la courbe du couple résistant.</li>
+        <li>U/f constant : nouvelle droite parallèle, passant par le point voulu (N', T').</li>
+        <li>Lis la nouvelle N<sub>s</sub>' (où elle coupe T = 0), puis \(f'=pN_s'/60\) et \(U'=Uf'/f\).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (valeurs d'illustration)</strong>p = 2, la droite décalée coupe l'axe à 1150 tr/min → f' = 2 × 1150/60 = 38,3 Hz, U' = 400 × 38,3/50 ≈ 307 V.</div>
+        <div class="trap"><strong>Piège</strong>Décaler la droite sans garder la même pente.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Machine synchrone : quel essai, combien de pôles ?</b><span>Comparer des relevés de FEM (amplitude, fréquence).</span></summary>
+      <div class="mbody"><ol>
+        <li>Fréquence : \(f=pn\) → ne dépend que de la vitesse.</li>
+        <li>Amplitude : \(E=K_pNf\hat\phi\) → dépend de la vitesse ET du flux (courant d'excitation).</li>
+        <li>Même f, E plus grande → on a augmenté I<sub>e</sub>. f plus grande → on a augmenté la vitesse.</li>
+        <li>p : lis T sur le relevé, f = 1/T, puis \(p=f/n\) (n en tr/s).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (cours)</strong>1500 tr/min = 25 tr/s, T = 20 ms → f = 50 Hz → p = 2.</div>
+        <div class="trap"><strong>Piège</strong>Croire que l'excitation change la fréquence.</div>
+      </div></div></details>
+  </div>
+
+  <div class="mch" data-ch="4"><h3><span class="tag t4">Ch.4</span> Risques électriques et régimes de neutre</h3>
+    <details class="meth"><summary><b>Lire la courbe des zones de danger</b><span>Un courant et une durée → quelle zone ? Un courant → durée max ?</span></summary>
+      <div class="mbody"><ol>
+        <li>Calcule I dans le corps en mA : \(I=U/R\).</li>
+        <li>Place I en abscisse (échelle logarithmique), la durée en ordonnée.</li>
+        <li>Lis la zone, ou suis la verticale jusqu'à la frontière de la zone 4 pour avoir la durée maximale.</li>
+        <li>Conclus avec les mots du cours (contraction, arrêt cardiaque…).</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (Ch.4 ex.1)</strong>20 mA pendant 0,2 s → zone 2, pas d'effet dangereux. 230 V / 460 Ω = 0,5 A → il faut couper bien avant la zone 4, soit en quelques centaines de ms au plus (lecture graphique).</div>
+        <div class="trap"><strong>Piège</strong>Lire l'échelle comme si elle était linéaire.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Analyser un schéma de liaison à la terre</b><span>Identifier, tracer la boucle de défaut, calculer I<sub>d</sub> et U<sub>C</sub>, dire qui coupe.</span></summary>
+      <div class="mbody"><ol>
+        <li>Identifie : neutre à la terre ? masses à une terre séparée (TT) ou au PE/PEN (TN) ? neutre isolé (IT) ?</li>
+        <li>Trace la boucle : phase en défaut → masse → (terre des masses → sol → terre du neutre) en TT, ou → PE → neutre en TN.</li>
+        <li>TT : \(I_d=V/(R_N+R_A)\) puis \(U_C=R_AI_d\). TN : I<sub>d</sub> très grand (court-circuit).</li>
+        <li>Qui coupe : TT → DDR au 1er défaut ; TN → disjoncteur/fusible au 1er défaut ; IT → rien au 1er (CPI), coupure au 2e.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (Ch.4 ex.4 bis)</strong>TT, R<sub>N</sub> = 10 Ω, R<sub>A</sub> = 5 Ω : I<sub>d</sub> = 230/15 = 15,3 A, U<sub>C</sub> = 76,7 V > 50 V → dangereux → DDR.</div>
+        <div class="trap"><strong>Piège</strong>Dire qu'un disjoncteur classique protège en TT : 15 A ne le fera pas déclencher assez vite.</div>
+      </div></div></details>
+    <details class="meth"><summary><b>Le DDR déclenche-t-il ? Y a-t-il danger ?</b><span>Les 3 cas du tableau (personne, sol, isolant).</span></summary>
+      <div class="mbody"><ol>
+        <li>Trace le chemin du courant dans la personne.</li>
+        <li>Le courant retourne-t-il par le neutre (pas de fuite) ou par la terre (fuite) ?</li>
+        <li>Calcule \(I_F=U/(R_h+R_T)\) s'il passe par la terre.</li>
+        <li>Déclenche si \(I_F\ge I_{\Delta n}\). Danger si I<sub>F</sub> reste dans la zone 3 ou 4 sans coupure.</li>
+      </ol><div>
+        <div class="ex1"><strong>Exemple éclair (Ch.4 ex.3)</strong>I<sub>F</sub> = 230/1100 = 209 mA. Avec I<sub>Δ</sub> = 300 mA : pas de coupure, danger mortel. Avec 30 mA : coupure, personne protégée.</div>
+        <div class="trap"><strong>Piège</strong>Croire que le DDR protège quand on touche phase et neutre isolé du sol.</div>
+      </div></div></details>
+  </div>
+</div></div></section>
+
+<!-- ============ EXERCICES ============ -->
+<style>
+#exHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+#exDone{font-family:Archivo,sans-serif;font-size:20px}
+.exo{border:1.5px solid var(--line);border-radius:16px;margin-bottom:14px;background:var(--bg)}
+.exo[open]{border-color:var(--ink)}
+.exo summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;min-height:44px}
+.exo summary::-webkit-details-marker{display:none}
+.exo summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:300;color:var(--mut)}
+.exo[open] summary::after{content:"–"}
+.exo summary b{font-family:Archivo,sans-serif;font-size:19px;font-weight:600}
+.exo summary small{grid-column:2;color:var(--mut);font-size:14px}
+.exo summary .ck{grid-row:1/3;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent}
+.exo.done summary .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.exb{padding:0 18px 20px}
+.data{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.data p:last-child{margin:0}
+.qs{margin:0 0 14px;padding-left:22px}
+.qs li{margin-bottom:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.ctrl label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;margin-left:auto}
+.ctrl input{width:20px;height:20px;accent-color:var(--ok)}
+.hintb{display:none;border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;margin-bottom:14px}
+.hintb.on{display:block}
+.steps{list-style:none;padding:0;margin:0;counter-reset:st}
+.steps li{display:none;counter-increment:st;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+.steps li.on{display:block}
+.steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps li .r{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:8px;background:light-dark(#eef3ff,#1b2540);font-weight:600}
+.warnl{font-size:14px;color:var(--warn)}
+</style>
+<section class="view" id="v-exercices"><div class="band"><div class="wrap">
+  <div id="exHead"><h2>Exercices types</h2><span id="exDone"></span></div>
+  <p class="mut">La sélection des exercices de TD qu'il faut savoir refaire. Cherche d'abord seul, prends un indice si tu bloques, puis dévoile la correction une étape à la fois.</p>
+  <div class="chips" id="exChips"></div>
+
+  <!-- CH1 -->
+  <details class="exo" data-ch="1" id="e1"><summary><span class="ck">✓</span><b>Étoile ou triangle ? (gouvernail)</b><small>Ch.1 · TD1 ex.5 · Facile · couplages</small></summary><div class="exb">
+    <div class="data"><p>Moteur triphasé modélisé par 3 récepteurs identiques : Z = 50 Ω, cos φ = 0,8 (inductif). Réseau 115/200 V, 400 Hz.</p></div>
+    <ol class="qs"><li>Couplage triangle : courants en ligne, P et Q.</li><li>Couplage étoile : mêmes questions.</li><li>Calculer P<sub>Δ</sub> / P<sub>Y</sub> et conclure.</li></ol>
+    <div class="hintb">Commence par écrire la tension aux bornes d'UN récepteur dans chaque couplage. sin φ = 0,6.</div>
+    <ol class="steps">
+      <li>Triangle : chaque récepteur est sous U = 200 V → \(J=U/Z=4\) A, et \(I=\sqrt3J\).<br><span class="r">I = 6,93 A</span></li>
+      <li>\(P=3UJ\cos\varphi=3\times200\times4\times0{,}8\), \(Q=3UJ\sin\varphi\).<br><span class="r">P = 1920 W · Q = 1440 var</span></li>
+      <li>Étoile : chaque récepteur est sous V = 115 V → \(J=I=115/50\).<br><span class="r">I = 2,3 A</span></li>
+      <li>\(P=3VJ\cos\varphi\), \(Q=3VJ\sin\varphi\).<br><span class="r">P = 634,8 W · Q = 476 var</span></li>
+      <li>\(P_\Delta/P_Y=1920/634{,}8\approx3\) : en triangle, tension ×√3 sur chaque récepteur donc puissance ×3. On ne change pas le couplage d'un moteur sans vérifier sa plaque.<br><span class="r">Rapport ≈ 3</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="1" id="e2"><summary><span class="ck">✓</span><b>Récepteur en triangle et phase coupée</b><small>Ch.1 · TD1 ex.7 · Moyen · triangle déséquilibré</small></summary><div class="exb">
+    <div class="data"><p>3 récepteurs purement résistifs en triangle sur 220/380 V, 50 Hz. Sous 380 V, chacun consomme 5,7 kW.</p></div>
+    <ol class="qs"><li>Courant dans chaque récepteur et courant en ligne.</li><li>Le récepteur entre les phases 2 et 3 est coupé : courants en ligne.</li><li>Les récepteurs sont mis en étoile : puissance totale, comparaison.</li></ol>
+    <div class="hintb">En triangle, chaque courant de ligne est la différence de deux courants de récepteur : \(\vec I_1=\vec J_{12}-\vec J_{31}\).</div>
+    <ol class="steps">
+      <li>\(J=P/U=5700/380\) (résistif, cos φ = 1), \(I=\sqrt3J\).<br><span class="r">J = 15 A · I = 26 A</span></li>
+      <li>Récepteur 2-3 coupé : il reste J₁₂ et J₃₁, déphasés de 120°. Ligne 1 reçoit les deux : \(I_1=\sqrt3\times15\). Lignes 2 et 3 n'en reçoivent qu'un.<br><span class="r">I₁ = 26 A · I₂ = I₃ = 15 A</span></li>
+      <li>Étoile : chaque résistance \(R=U^2/P=25{,}3\ \Omega\) passe sous 220 V : \(P=220^2/R\) par récepteur.<br><span class="r">P<sub>Y</sub> ≈ 5,73 kW au total contre 17,1 kW en triangle : 3 fois moins</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="1" id="e3"><summary><span class="ck">✓</span><b>Deux moteurs et relèvement du facteur de puissance</b><small>Ch.1 · TD1 ex.9 · Moyen · Boucherot + condensateurs</small></summary><div class="exb">
+    <div class="data"><p>Réseau 220/380 V, 50 Hz. M1 : P₁ = 6 kW, cos φ₁ = 0,9. M2 : P₂ = 8 kW, cos φ₂ = 0,5 (puissances absorbées).</p></div>
+    <ol class="qs"><li>Courant en ligne pour M1 seul, M2 seul, puis les deux ensemble.</li><li>Capacité des condensateurs pour relever le facteur de puissance global à 0,8.</li></ol>
+    <div class="hintb">Les deux courants ne s'additionnent pas (11 + 24 ≠ 33,2…). Passe par Boucherot.</div>
+    <ol class="steps">
+      <li>Seul : \(I=P/(\sqrt3U\cos\varphi)\).<br><span class="r">I₁ = 10,1 A · I₂ = 24,3 A</span></li>
+      <li>Boucherot : \(Q_1=6000\tan\varphi_1=2906\) var, \(Q_2=8000\tan\varphi_2=13\,856\) var. \(P_t=14\) kW, \(Q_t=16\,762\) var, \(S_t=21\,840\) VA.<br><span class="r">I = S<sub>t</sub>/(√3·380) = 33,2 A · k = 0,64</span></li>
+      <li>Cible : \(Q'=P_t\tan\varphi'=14000\times0{,}75=10\,500\) var, donc \(Q_C=6262\) var.<br><span class="r">Q<sub>C</sub> = 6,26 kvar</span></li>
+      <li>Condensateurs en triangle : \(C=Q_C/(3\omega U^2)\) avec ω = 314 rad/s. (En étoile on trouverait 138 µF.)<br><span class="r">C ≈ 46 µF par condensateur</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="1" id="e4"><summary><span class="ck">✓</span><b>Atelier : moteur + lampes, retrouver les caractéristiques</b><small>Ch.1 · TD1 ex.10 · Difficile · raisonnement inverse</small></summary><div class="exb">
+    <div class="data"><p>Réseau 220/380 V, 50 Hz. Moteur inductif P<sub>u</sub> = 4 ch (1 ch = 736 W) + lampes 220 V, 100 W absorbant 3300 W. Puissance active totale 7000 W, courant en ligne I = 11,6 A.</p></div>
+    <ol class="qs"><li>Nombre de lampes et couplage.</li><li>P, Q, cos φ de l'ensemble et du moteur, rendement du moteur.</li><li>Relever le facteur de puissance à 0,98 : C en triangle.</li></ol>
+    <div class="hintb">Tu connais I et U : tu as donc S de l'ensemble. Les lampes n'ont pas de Q.</div>
+    <ol class="steps">
+      <li>3300/100 = 33 lampes. Elles sont prévues pour 220 V = V : couplage étoile, 11 par phase.<br><span class="r">33 lampes, étoile</span></li>
+      <li>Ensemble : \(S=\sqrt3\times380\times11{,}6=7635\) VA, \(Q=\sqrt{S^2-P^2}\), \(k=P/S\).<br><span class="r">Q = 3048 var · k = 0,92</span></li>
+      <li>Moteur : \(P_m=7000-3300=3700\) W, \(Q_m=3048\) var (tout le réactif vient de lui), \(\cos\varphi_m=P_m/\sqrt{P_m^2+Q_m^2}\), \(\eta=4\times736/3700\).<br><span class="r">cos φ<sub>m</sub> = 0,77 · η = 79,6 %</span></li>
+      <li>\(Q'=7000\tan(\arccos0{,}98)=1421\) var → \(Q_C=1627\) var → \(C=Q_C/(3\omega U^2)\).<br><span class="r">C ≈ 12 µF en triangle</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="1" id="e5"><summary><span class="ck">✓</span><b>Chute de tension en ligne moyenne tension</b><small>Ch.1 · TD1 ex.11 · Difficile · Boucherot ligne + récepteur</small></summary><div class="exb">
+    <div class="data"><p>Récepteur triphasé : 4,20 MW, cos φ = 0,938. Chaque fil : R = 2,43 Ω, L = 11,2 mH. Tension à l'arrivée U<sub>A</sub> = 20,0 kV, 50 Hz.</p></div>
+    <ol class="qs"><li>I dans un fil.</li><li>P et Q consommées par la ligne.</li><li>P, Q, S de {ligne + récepteur}.</li><li>Tension U<sub>D</sub> au départ.</li></ol>
+    <div class="hintb">Le même courant traverse la ligne et le récepteur : c'est lui qui relie départ et arrivée.</div>
+    <ol class="steps">
+      <li>\(I=\dfrac{P}{\sqrt3U_A\cos\varphi}=\dfrac{4{,}2\cdot10^6}{\sqrt3\times20\,000\times0{,}938}\).<br><span class="r">I = 129 A</span></li>
+      <li>\(P_\ell=3RI^2\), \(Q_\ell=3L\omega I^2\) (ω = 314 rad/s).<br><span class="r">P_ℓ = 122 kW · Q_ℓ = 176 kvar</span></li>
+      <li>Récepteur : \(Q=P\tan\varphi=1{,}552\) Mvar. Total : \(P=4{,}322\) MW, \(Q=1{,}728\) Mvar, \(S=\sqrt{P^2+Q^2}\).<br><span class="r">S = 4,65 MVA</span></li>
+      <li>\(U_D=S/(\sqrt3I)\).<br><span class="r">U<sub>D</sub> ≈ 20,8 kV, soit environ 4 % de chute</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <!-- CH2 -->
+  <details class="exo" data-ch="2" id="e6"><summary><span class="ck">✓</span><b>Pont tout thyristor et facteur de puissance</b><small>Ch.2 · TD2 ex.3, partie I · Moyen · redresseur commandé</small></summary><div class="exb">
+    <div class="data"><p>Pont à 4 thyristors alimenté sous V = 200 V efficace. Courant de sortie parfaitement lissé I<sub>C</sub>. Angle de retard ψ.</p><p>\(\langle u_c\rangle=\dfrac{2V\sqrt2}{\pi}\cos\psi\)</p></div>
+    <ol class="qs"><li>Que se passe-t-il pour ψ > π/2 si I<sub>C</sub> reste constant ?</li><li>Pour ψ = π/3 et I<sub>C</sub> = 40 A : ⟨u<sub>c</sub>⟩, P, I, S, k.</li></ol>
+    <div class="hintb">Le courant pris au réseau est un créneau ±I<sub>C</sub> : sa valeur efficace vaut I<sub>C</sub>.</div>
+    <ol class="steps">
+      <li>ψ > π/2 → cos ψ < 0 → ⟨u<sub>c</sub>⟩ < 0 avec I<sub>C</sub> > 0 : la puissance est négative, l'énergie va de la machine vers le réseau.<br><span class="r">Fonctionnement en onduleur assisté</span></li>
+      <li>\(\langle u_c\rangle=\dfrac{2\times200\sqrt2}{\pi}\times0{,}5\).<br><span class="r">⟨u<sub>c</sub>⟩ = 90 V</span></li>
+      <li>\(P=\langle u_c\rangle I_C=90\times40\).<br><span class="r">P = 3,6 kW</span></li>
+      <li>\(I=I_C=40\) A, \(S=VI=200\times40\).<br><span class="r">S = 8 kVA</span></li>
+      <li>\(k=P/S\). Mauvais facteur de puissance : c'est pour ça qu'on passe au pont mixte (partie II).<br><span class="r">k = 0,45</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="2" id="e7"><summary><span class="ck">✓</span><b>Hacheur série sur moteur à courant continu</b><small>Ch.2 · TD2 ex.4 · Moyen · lecture de chronogrammes</small></summary><div class="exb">
+    <div class="data"><p>V₀ = 220 V, R = 1 Ω, E = 0,153·N (N en tr/min). Sur les chronogrammes : T = 10 ms, u<sub>c</sub> = V₀ jusqu'à αT ≈ 6 ms, i<sub>c</sub> oscille entre 16 A et 26 A.</p></div>
+    <ol class="qs"><li>α et fréquence de hachage.</li><li>ΔI et ⟨i⟩.</li><li>Relation entre α, V₀, R, ⟨i⟩ et E.</li><li>E et vitesse du moteur ; intérêt du hacheur.</li></ol>
+    <div class="hintb">En régime permanent, la tension moyenne aux bornes d'une bobine est nulle.</div>
+    <ol class="steps">
+      <li>α = 6/10, f = 1/T = 1/0,010.<br><span class="r">α = 0,6 · f = 100 Hz</span></li>
+      <li>ΔI = 26 − 16 ; courant triangulaire → ⟨i⟩ = (26 + 16)/2.<br><span class="r">ΔI = 10 A · ⟨i⟩ = 21 A</span></li>
+      <li>Maille en moyenne : \(\langle u_c\rangle=\langle u_L\rangle+R\langle i\rangle+E\) avec \(\langle u_L\rangle=0\) et \(\langle u_c\rangle=\alpha V_0\).<br><span class="r">αV₀ = R⟨i⟩ + E</span></li>
+      <li>\(E=0{,}6\times220-1\times21=111\) V, \(N=E/0{,}153\).<br><span class="r">N ≈ 725 tr/min</span></li>
+      <li>Le hacheur règle la vitesse du moteur en faisant varier α, avec peu de pertes (commutation).<br><span class="r">Vitesse réglable par α</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="2" id="e8"><summary><span class="ck">✓</span><b>Variateur du dévidoir : oscillogramme DC et AC</b><small>Ch.2 · TD2 ex.5 · Facile · oscilloscope</small></summary><div class="exb">
+    <div class="data"><p>Hacheur série, E = 24 V. Oscillogramme de u en mode DC : 8 V/div, 1 ms/div. Créneau à 3 divisions pendant 2 divisions, puis 0 pendant 4 divisions.</p></div>
+    <ol class="qs"><li>Nom du convertisseur.</li><li>f et α.</li><li>U<sub>moy</sub>.</li><li>Allure en mode AC.</li></ol>
+    <div class="hintb">Une période = un niveau haut + un niveau bas.</div>
+    <ol class="steps">
+      <li>Continu → continu réglable avec un transistor et une diode de roue libre.<br><span class="r">Hacheur série</span></li>
+      <li>T = (2 + 4) × 1 ms = 6 ms → f = 1/T ; α = 2/6. Niveau haut : 3 × 8 = 24 V = E, cohérent.<br><span class="r">f ≈ 167 Hz · α = 1/3</span></li>
+      <li>\(U_{moy}=\alpha E=24/3\).<br><span class="r">U<sub>moy</sub> = 8 V</span></li>
+      <li>Mode AC : on retire la moyenne. Le créneau va de +16 V (2 div) à −8 V (1 div), centré sur 0.<br><span class="r">Même forme, décalée de −8 V</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <!-- CH3 -->
+  <details class="exo" data-ch="3" id="e9"><summary><span class="ck">✓</span><b>Machine d'extraction (MCC à excitation indépendante)</b><small>Ch.3 · TD3 ex.1 · Difficile · bilan + vitesse</small></summary><div class="exb">
+    <div class="data"><p>Induit : R = 0,012 Ω, U<sub>N</sub> = 600 V, I<sub>N</sub> = 1500 A. Inducteur : u = 600 V, i = 30 A. n = 30 tr/min. Pertes constantes p = 27 kW. Réaction d'induit compensée.</p></div>
+    <ol class="qs"><li>U au démarrage pour I = 1,2 I<sub>N</sub>.</li><li>P absorbée totale, pertes Joule totales.</li><li>P<sub>u</sub> et η.</li><li>T<sub>u</sub> et T<sub>em</sub>.</li><li>À vide, T<sub>em</sub> = 27 800 N·m, U = U<sub>N</sub> : I, n', variation relative, U pour garder n.</li></ol>
+    <div class="hintb">30 tr/min = 0,5 tr/s → Ω = π rad/s. Au démarrage E = 0.</div>
+    <ol class="steps">
+      <li>\(U_D=R\times1{,}2I_N=0{,}012\times1800\).<br><span class="r">U<sub>D</sub> = 21,6 V</span></li>
+      <li>\(P_{abs}=UI+ui=900+18\) kW ; Joule \(=RI^2+ui=27+18\) kW.<br><span class="r">P<sub>abs</sub> = 918 kW · p<sub>J</sub> = 45 kW</span></li>
+      <li>\(P_u=918-45-27\), \(\eta=P_u/P_{abs}\).<br><span class="r">P<sub>u</sub> = 846 kW · η = 92,2 %</span></li>
+      <li>\(T_u=P_u/\Omega=846\,000/\pi\). \(E=U-RI=582\) V, \(T_{em}=EI/\Omega\).<br><span class="r">T<sub>u</sub> ≈ 2,69·10⁵ N·m · T<sub>em</sub> ≈ 2,78·10⁵ N·m</span></li>
+      <li>T<sub>em</sub> ∝ I : \(I'=1500\times27\,800/277\,900\). Puis \(E'=600-0{,}012I'\) et \(n'=n\,E'/E\).<br><span class="r">I' ≈ 150 A · n' ≈ 30,8 tr/min · +2,8 %</span></li>
+      <li>Garder n : E reste 582 V, donc \(U=582+0{,}012\times150\).<br><span class="r">U ≈ 584 V</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="3" id="e10"><summary><span class="ck">✓</span><b>MCC à excitation séparée : démarrage, régime nominal, charge</b><small>Ch.3 · TD3 ex.2 · Moyen · les 4 équations</small></summary><div class="exb">
+    <div class="data"><p>R = 0,5 Ω, N = 1500 tr/min, E = kΩ avec la caractéristique E(Ω) (droite passant par 300 V à 200 rad/s). Charge T<sub>R</sub> = 45 N·m, pertes de couple négligées, P<sub>exc</sub> = 300 W.</p></div>
+    <ol class="qs"><li>k et son unité ; relation T<sub>u</sub>, k, I.</li><li>U<sub>D</sub> pour décoller (I<sub>D</sub> = 30 A).</li><li>I, E, U<sub>M</sub> en nominal.</li><li>P<sub>u</sub>, P<sub>abs</sub>, η.</li><li>Montrer Ω = 0,67 U<sub>M</sub> − 10 ; T<sub>R</sub> = 60 N·m : I et U<sub>M</sub> pour garder 1500 tr/min.</li></ol>
+    <div class="hintb">k est la pente de E(Ω). T<sub>p</sub> négligé donc T<sub>u</sub> = T<sub>em</sub> = kI.</div>
+    <ol class="steps">
+      <li>\(k=300/200\), en V·s/rad (= N·m/A). \(T_u=kI\).<br><span class="r">k = 1,5 V·s/rad</span></li>
+      <li>Décollage : Ω = 0, E = 0 → \(U_D=RI_D=0{,}5\times30\).<br><span class="r">U<sub>D</sub> = 15 V</span></li>
+      <li>\(I=T/k=30\) A ; \(\Omega=1500\times2\pi/60=157\) rad/s ; \(E=k\Omega\) ; \(U=E+RI\).<br><span class="r">E = 235,6 V · U<sub>M</sub> ≈ 250 V</span></li>
+      <li>\(P_u=T_u\Omega\) ; \(P_{abs}=U_MI+P_{exc}=7500+300\) ; η.<br><span class="r">P<sub>u</sub> = 7,07 kW · P<sub>abs</sub> = 7,8 kW · η = 90,6 %</span></li>
+      <li>\(\Omega=(U_M-RI)/k=U_M/1{,}5-15/1{,}5=0{,}67U_M-10\). Avec 60 N·m : I = 60/1,5 et \(U_M=E+RI\) (E inchangée car même vitesse).<br><span class="r">I = 40 A · U<sub>M</sub> ≈ 255,6 V</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="3" id="e11"><summary><span class="ck">✓</span><b>Moto-pompe : plaque signalétique d'une MAS</b><small>Ch.3 · TD3 ex.6 partie A · Moyen · plaque + bilan</small></summary><div class="exb">
+    <div class="data"><p>Plaque : P<sub>u</sub> = 16 kW, 1465 tr/min, 400/690 V, 50 Hz, 33,0/19,1 A, cos φ = 0,79. Réseau 230/400 V. Pertes fer et mécaniques négligées.</p></div>
+    <ol class="qs"><li>Couplage.</li><li>Paires de pôles.</li><li>P<sub>an</sub>, η<sub>n</sub>, C<sub>un</sub>.</li><li>g<sub>n</sub>.</li><li>Bilan : P<sub>tr</sub>, P<sub>jr</sub>, P<sub>js</sub>.</li></ol>
+    <div class="hintb">Un enroulement supporte 400 V. Combien vaut la tension entre phases du réseau ?</div>
+    <ol class="steps">
+      <li>Enroulement 400 V = U du réseau → triangle. On utilise donc I = 33 A.<br><span class="r">Triangle</span></li>
+      <li>Vitesse juste au-dessus de 1465 : 1500 tr/min → \(p=60f/N_s\).<br><span class="r">p = 2</span></li>
+      <li>\(P_{an}=\sqrt3\times400\times33\times0{,}79\), \(\eta=16/P_{an}\), \(C_u=P_u/\Omega\) avec Ω = 153,4 rad/s.<br><span class="r">P<sub>an</sub> = 18,06 kW · η = 88,6 % · C<sub>u</sub> = 104 N·m</span></li>
+      <li>\(g=(1500-1465)/1500\).<br><span class="r">g = 2,33 %</span></li>
+      <li>Pas de pertes méca : \(P_{tr}=P_u/(1-g)\) ; \(P_{jr}=gP_{tr}\) ; pas de pertes fer : \(P_{js}=P_{an}-P_{tr}\).<br><span class="r">P<sub>tr</sub> = 16,38 kW · P<sub>jr</sub> = 382 W · P<sub>js</sub> = 1,68 kW</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="3" id="e12"><summary><span class="ck">✓</span><b>Rendement d'un turboalternateur</b><small>Ch.3 · TD3 ex.5 · Difficile · bilan alternateur</small></summary><div class="exb">
+    <div class="data"><p>Rapport d'essai : 5000 kVA, 5500 V, 525 A, 1500 tr/min, cos φ = 0,8, 50 Hz, étoile, η annoncé 0,954. Turbine à 9000 tr/min. R entre phases stator = 93,2 mΩ, R rotor = 257,9 mΩ, I rotor = 276,5 A. Pertes à vide totales à 5,5 kV : 56,7 kW. Pertes supplémentaires : 25,9 kW.</p></div>
+    <ol class="qs"><li>Rapport du réducteur, nombre de pôles, vérification de I.</li><li>P fournie, p<sub>méca</sub>, p<sub>fer</sub>.</li><li>p<sub>Js</sub>, p<sub>Jr</sub>, total, η.</li></ol>
+    <div class="hintb">p<sub>méca</sub> : prolonge la courbe des pertes à vide jusqu'à U = 0 (sans tension, plus de pertes fer).</div>
+    <ol class="steps">
+      <li>Un alternateur à 50 Hz ne peut pas tourner à 9000 tr/min (il faudrait p < 1) : \(r=1500/9000\). \(p=f/n_s=50/25\).<br><span class="r">r = 1/6 · p = 2, soit 4 pôles</span></li>
+      <li>\(I=S/(\sqrt3U)=5\cdot10^6/(\sqrt3\times5500)\).<br><span class="r">I = 525 A ✓</span></li>
+      <li>\(P=S\cos\varphi\). La courbe à U = 0 donne ≈ 20 kW de pertes méca. \(p_{fer}=56{,}7-20\).<br><span class="r">P = 4000 kW · p<sub>méca</sub> = 20 kW · p<sub>fer</sub> = 36,7 kW</span></li>
+      <li>Étoile : \(R_{ph}=R_{entre\ phases}/2\), \(p_{Js}=3R_{ph}I^2=1{,}5\times0{,}0932\times525^2\) ; \(p_{Jr}=R_rI_r^2\).<br><span class="r">p<sub>Js</sub> = 38,5 kW · p<sub>Jr</sub> = 19,7 kW</span></li>
+      <li>\(P_T=20+36{,}7+38{,}5+19{,}7+25{,}9\), \(\eta=P/(P+P_T)\).<br><span class="r">P<sub>T</sub> ≈ 140,9 kW · η ≈ 96,6 % (contre 95,4 % annoncé)</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="3" id="e13"><summary><span class="ck">✓</span><b>Motopompe de la Loire : couple, glissement, économie d'énergie</b><small>Ch.3 · TD3 ex.7 · Moyen · MAS + énergie</small></summary><div class="exb">
+    <div class="data"><p>Plaque : 800 kW, 990 tr/min, 50 Hz, 690 V, 810 A, cos φ = 0,87, étoile. À 800 tr/min : g = 0,5 %, P<sub>u</sub> = 260 kW, pertes méca négligées, 7 h par jour.</p></div>
+    <ol class="qs"><li>T<sub>uN</sub>.</li><li>p, g<sub>N</sub>, P absorbée, η.</li><li>Montrer p<sub>jr</sub> = 1,3 kW à 800 tr/min.</li><li>Énergie annuelle économisée avec un moteur synchrone.</li></ol>
+    <div class="hintb">Le moteur synchrone supprime justement les pertes Joule rotor.</div>
+    <ol class="steps">
+      <li>\(\Omega=990\times2\pi/60=103{,}7\) rad/s, \(T_u=800\,000/\Omega\).<br><span class="r">T<sub>uN</sub> ≈ 7717 N·m</span></li>
+      <li>N<sub>s</sub> = 1000 tr/min → p = 3 ; g = 10/1000. \(P_a=\sqrt3\times690\times810\times0{,}87\), η = 800/P<sub>a</sub>.<br><span class="r">p = 3 · g = 1 % · P<sub>a</sub> = 842 kW · η = 95 %</span></li>
+      <li>\(P_{tr}=P_u/(1-g)=261{,}3\) kW, \(p_{jr}=gP_{tr}\).<br><span class="r">p<sub>jr</sub> ≈ 1,31 kW</span></li>
+      <li>\(E=p_{jr}\times7\ \text{h}\times365\).<br><span class="r">≈ 3,3 MWh par an et par moteur</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <!-- CH4 -->
+  <details class="exo" data-ch="4" id="e14"><summary><span class="ck">✓</span><b>Le corps humain comme circuit électrique</b><small>Ch.4 · ex.2 · Moyen · résistances du corps</small></summary><div class="exb">
+    <div class="data"><p>Seuil du DDR : 30 mA sous 230 V. Modèle : R₁ = 460 Ω (chaque bras), R₂ = 80 Ω (entre épaules), R₃ = 125 Ω (épaule → tronc, ×2), R₄ = 15 Ω (tronc), R₅ = 840 Ω (chaque jambe).</p></div>
+    <ol class="qs"><li>R₀ maximale pour que le DDR coupe.</li><li>Justifier les valeurs des résistances.</li><li>Courant : a) main-main sur 230 V, chaussures isolantes ; b) main sur la phase, pieds nus ; c) main-main sur 16 V.</li><li>Pourquoi les oiseaux ne s'électrocutent pas ?</li></ol>
+    <div class="hintb">Entre les deux épaules, deux chemins en parallèle : R₂ seule, ou R₃ + R₃ par le tronc.</div>
+    <ol class="steps">
+      <li>\(R_0=230/0{,}030\).<br><span class="r">R₀ ≤ 7,7 kΩ</span></li>
+      <li>\(R=\rho L/S\) : bras et jambes longs et fins → R grande ; tronc court et large → R₄ petite.<br><span class="r">Géométrie des membres</span></li>
+      <li>a) \(R=2R_1+R_2\,/\!/\,(2R_3)=920+60{,}6\) → \(I=230/980{,}6\).<br><span class="r">≈ 235 mA, zone dangereuse</span></li>
+      <li>b) Main → épaule → tronc → deux jambes en parallèle : \(R\approx R_1+R_3+R_4+R_5/2=1020\ \Omega\) (972 Ω si on garde le chemin par l'autre épaule).<br><span class="r">≈ 225 à 236 mA, le DDR 30 mA doit couper</span></li>
+      <li>c) \(I=16/980{,}6\).<br><span class="r">≈ 16 mA, pas de danger mortel (très basse tension)</span></li>
+      <li>Les deux pattes sont sur le même fil, au même potentiel : aucune tension ne s'applique à l'oiseau, aucun courant ne le traverse.<br><span class="r">Pas de différence de potentiel</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="4" id="e15"><summary><span class="ck">✓</span><b>Les 3 cas du disjoncteur différentiel</b><small>Ch.4 · ex.3 · Moyen · DDR</small></summary><div class="exb">
+    <div class="data"><p>U = 230 V. Cas 1 : personne touchant la phase, debout sur le sol, R<sub>T</sub> = 100 Ω, R<sub>h</sub> = 1000 Ω, I<sub>Δ</sub> = 300 mA. Cas 2 : idem avec I<sub>Δ</sub> = 30 mA. Cas 3 : personne sur un isolant qui touche la phase et le neutre, R<sub>h</sub> = 1000 Ω, I<sub>Δ</sub> = 30 mA.</p></div>
+    <ol class="qs"><li>Chemin du courant de défaut.</li><li>I<sub>F</sub>.</li><li>Déclenchement ? Danger mortel ?</li></ol>
+    <div class="hintb">Le DDR ne voit que la différence entre le courant qui part par la phase et celui qui revient par le neutre.</div>
+    <ol class="steps">
+      <li>Cas 1 : phase → personne → sol → R<sub>T</sub> → neutre du transfo. \(I_F=230/(1000+100)\).<br><span class="r">I<sub>F</sub> = 209 mA</span></li>
+      <li>Cas 1 : 209 mA < 300 mA → le DDR ne déclenche pas, 209 mA traversent la personne durablement.<br><span class="r">Pas de coupure · danger mortel</span></li>
+      <li>Cas 2 : même I<sub>F</sub> = 209 mA > 30 mA → déclenchement.<br><span class="r">Coupure · personne protégée</span></li>
+      <li>Cas 3 : le courant entre par la phase et ressort par le neutre en passant dans la personne : \(I_P=I_N\), aucune fuite. \(I=230/1000\).<br><span class="r">230 mA · pas de coupure · danger mortel</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="4" id="e16"><summary><span class="ck">✓</span><b>Radiateurs en schéma TN</b><small>Ch.4 · ex.4 · Moyen · protection en TN</small></summary><div class="exb">
+    <div class="data"><p>Radiateurs : 400 V triphasé, 3 kW, cos φ = 1. Transformateur 20 kV/400 V, schéma TN, R<sub>n</sub> = 0,5 Ω. Calibres disponibles : 1 A, 3 A, 5 A. Corps humain ≈ 1 kΩ. Courbe GV2 : déclenchement magnétique vers 12 I<sub>n</sub>.</p></div>
+    <ol class="qs"><li>Appareillage : protection contre les surintensités et coupure au 1er défaut.</li><li>Boucle du courant de défaut L1 – masse.</li><li>Calibre.</li><li>Masse portée à 100 V : temps limite.</li><li>Surintensité minimale pour un déclenchement magnétique.</li></ol>
+    <div class="hintb">En TN, c'est le disjoncteur magnéto-thermique (ou le fusible) qui coupe le défaut : il faut que le courant de défaut atteigne son seuil magnétique.</div>
+    <ol class="steps">
+      <li>Disjoncteur magnéto-thermique tripolaire (ou fusibles) sur L1, L2, L3, et masses reliées au PEN : en TN, la même protection assure les deux fonctions.<br><span class="r">Disjoncteur + masses au PEN</span></li>
+      <li>Boucle : enroulement L1 du transfo → L1 → disjoncteur → défaut → masse du radiateur → PEN → point neutre du transfo. Elle ne passe pas par la terre.<br><span class="r">Boucle fermée par le PEN</span></li>
+      <li>\(I=\dfrac{P}{\sqrt3U\cos\varphi}=\dfrac{3000}{\sqrt3\times400}\) → calibre juste au-dessus.<br><span class="r">I = 4,33 A → calibre 5 A</span></li>
+      <li>\(I=100/1000=100\) mA. Lis la courbe des zones : la durée doit rester avant la frontière de la zone 4 pour 100 mA.<br><span class="r">Lecture graphique sur la courbe du cours</span></li>
+      <li>Déclenchement magnétique à 12 I<sub>n</sub> = 12 × 5 A.<br><span class="r">I<sub>d</sub> ≥ 60 A</span></li>
+    </ol>
+    <p class="warnl">Attention : la correction distribuée écrit « 4000 » sous la racine (il faut 400 V, le résultat 4,33 A est juste) et utilise un énoncé avec 150 V au lieu de 100 V pour la question 4 (elle trouve 100 ms). Refais la lecture avec la valeur de ton énoncé.</p>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+
+  <details class="exo" data-ch="4" id="e17"><summary><span class="ck">✓</span><b>TN contre TT sur un défaut franc</b><small>Ch.4 · ex.4 (second) · Facile · comparer les régimes</small></summary><div class="exb">
+    <div class="data"><p>Schéma de gauche : L1, L2, L3, PEN, masses au PEN. Schéma de droite : L1, L2, L3, N, neutre à la terre R<sub>N</sub> = 10 Ω, masses à une terre R<sub>B</sub> = 5 Ω. Défaut franc phase 1 – carcasse, V = 230 V.</p></div>
+    <ol class="qs"><li>Type de chaque schéma.</li><li>Circuit et valeur du courant de défaut.</li><li>Tension de défaut.</li><li>1er ou 2e défaut ?</li><li>Quel dispositif coupe ?</li></ol>
+    <div class="hintb">PEN = neutre et protection confondus : regarde où reviennent les masses.</div>
+    <ol class="steps">
+      <li>Gauche : masses au PEN → TN (TN-C). Droite : neutre à la terre, masses à une terre locale → TT.<br><span class="r">TN à gauche · TT à droite</span></li>
+      <li>TN : court-circuit phase–PEN, seulement limité par les câbles → très grand. TT : \(I_d=230/(R_N+R_B)=230/15\).<br><span class="r">TN : kA · TT : 15,3 A</span></li>
+      <li>TT : \(U_C=R_BI_d=15{,}3\times5\).<br><span class="r">U<sub>C</sub> ≈ 76,7 V > 50 V : dangereux</span></li>
+      <li>Dans les deux cas, la coupure doit se faire dès le premier défaut.<br><span class="r">1er défaut</span></li>
+      <li>TN : protection contre les surintensités (disjoncteur, fusible). TT : DDR.<br><span class="r">Disjoncteur en TN · DDR en TT</span></li>
+    </ol>
+    <div class="ctrl"><button class="btn h" type="button">Voir un indice</button><button class="btn pri n" type="button">Étape suivante</button><button class="btn a" type="button">Tout afficher</button><label><input type="checkbox" class="dn"> Je sais le refaire</label></div>
+  </div></details>
+</div></div></section>
+
+<!-- ============ VINGT ============ -->
+<style>
+#vingtHero{background:var(--ink);color:var(--bg)}
+#vingtHero h2{font-size:clamp(32px,5vw,50px);max-width:16em}
+#vingtHero p{max-width:40em;opacity:.85;font-size:17px;margin:0}
+.five{display:grid;gap:0}
+.five article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.five .big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,8vw,88px);line-height:.9;color:var(--c1);margin-bottom:10px}
+.five h3{font-size:clamp(22px,2.6vw,28px)}
+.five ul{margin:0;padding-left:20px}
+.five li{margin-bottom:8px}
+.five .ex1{margin-top:12px}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 28px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.checklist input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.traps p{padding:12px 0;border-top:1px solid var(--line);margin:0}
+.traps b{color:var(--warn)}
+@media(max-width:800px){.five article{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-vingt">
+<div id="vingtHero" class="band"><div class="wrap">
+  <h2>Ce que fait, sans y penser, l'élève qui a 20</h2>
+  <p>Il ne connaît pas plus de formules que toi. Il a cinq réflexes qui empêchent de perdre des points bêtement et qui font gagner ceux de rédaction.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="five">
+    <article><div><div class="big">1</div><h3>Il dessine avant de calculer</h3><p class="mut">Schéma équivalent, diagramme du bilan des puissances, boucle du courant de défaut : le dessin donne l'équation.</p></div>
+      <div><ul>
+        <li>MCC : schéma de l'induit fléché (U, I, E, R) avant d'écrire U = E + RI.</li>
+        <li>Machines : la flèche P<sub>abs</sub> → pertes → P<sub>u</sub>, avec le nom de chaque perte à sa place (p<sub>jr</sub> part après P<sub>tr</sub>, pas avant).</li>
+        <li>Régimes de neutre : la boucle de défaut tracée en rouge, puis seulement I<sub>d</sub> = V / (somme des résistances de la boucle).</li>
+        <li>Boucherot : toujours un tableau P / Q, jamais des calculs en vrac.</li>
+      </ul></div></article>
+    <article><div><div class="big">2</div><h3>Il ne confond jamais deux grandeurs voisines</h3><p class="mut">La moitié des erreurs du DS viennent de là.</p></div>
+      <div><ul>
+        <li><strong>U et V</strong> : U entre phases, V phase-neutre, U = √3 V.</li>
+        <li><strong>I et J</strong> : courant en ligne et courant dans un récepteur (I = √3 J en triangle).</li>
+        <li><strong>N, n et Ω</strong> : tr/min, tr/s, rad/s. Ω = 2πN/60, et n<sub>s</sub> = f/p donne des tr/s.</li>
+        <li><strong>Utile et absorbée</strong> : la plaque d'un moteur donne la puissance utile.</li>
+        <li><strong>Moyenne et efficace</strong> : position DC pour la moyenne, AC+DC TRMS pour l'efficace.</li>
+        <li><strong>Pôles et paires de pôles</strong> : 4 pôles, p = 2.</li>
+      </ul></div></article>
+    <article><div><div class="big">3</div><h3>Il lit les documents et dit ce qu'il lit</h3><p class="mut">Plaque signalétique, chronogramme, courbe de zones, courbe de déclenchement : une phrase de lecture rapporte des points.</p></div>
+      <div><ul>
+        <li>« Sur l'oscillogramme, une période occupe 6 divisions à 1 ms/div, donc T = 6 ms. »</li>
+        <li>« La plaque indique 400/690 V : un enroulement supporte 400 V, tension entre phases du réseau, donc couplage triangle. »</li>
+        <li>« Pour 100 mA, la frontière de la zone 4 est atteinte à … ms (lecture graphique). »</li>
+        <li>Il trace ses lectures directement sur le document réponse : point de fonctionnement, droite décalée, boucle de défaut.</li>
+      </ul></div></article>
+    <article><div><div class="big">4</div><h3>Il vérifie l'ordre de grandeur de chaque résultat</h3><p class="mut">Un résultat aberrant repéré, c'est une erreur corrigée avant la copie.</p></div>
+      <div><ul>
+        <li>Rendement entre 0,7 et 0,98, jamais au-dessus de 1.</li>
+        <li>Glissement nominal de 1 à 6 %, N toujours sous N<sub>s</sub> pour un moteur.</li>
+        <li>Facteur de puissance ≤ 1, condensateurs de quelques µF à quelques centaines de µF.</li>
+        <li>Courant de défaut : kA en TN, quelques ampères en TT, quelques mA dans le corps.</li>
+        <li>Chaque résultat avec son unité et 3 chiffres significatifs.</li>
+      </ul></div></article>
+    <article><div><div class="big">5</div><h3>Il justifie avec les mots du cours</h3><p class="mut">Les questions « justifier », « expliquer », « pourquoi » valent autant que les calculs, et se préparent.</p></div>
+      <div><ul>
+        <li>« La diode n'est pas commandable : sa conduction est imposée par le circuit. »</li>
+        <li>« D'après la loi de Lenz, à N = N<sub>s</sub> il n'y aurait plus de courant induit donc plus de couple. »</li>
+        <li>« En IT, le premier défaut ne provoque pas de coupure : il est signalé par le CPI, d'où la continuité de service. »</li>
+        <li>« La MLI repousse les harmoniques vers les hautes fréquences, filtrées par l'inductance du moteur. »</li>
+        <li>« Le DDR ne détecte qu'une différence entre courant de phase et de neutre : sans fuite à la terre, il ne déclenche pas. »</li>
+      </ul></div></article>
+  </div>
+
+  <h2 style="margin-top:48px">Check-list avant de rendre la copie</h2>
+  <p class="mut">À cocher pour de vrai pendant les 2 dernières minutes d'entraînement : c'est le réflexe qui doit rester le jour du DS.</p>
+  <ul class="checklist" id="check">
+    <li><label><input type="checkbox" id="k1">Chaque résultat a une unité.</label></li>
+    <li><label><input type="checkbox" id="k2">Les vitesses sont en rad/s dans les formules de couple et de puissance.</label></li>
+    <li><label><input type="checkbox" id="k3">J'ai précisé étoile ou triangle avant de choisir V ou U.</label></li>
+    <li><label><input type="checkbox" id="k4">Les rendements sont inférieurs à 1.</label></li>
+    <li><label><input type="checkbox" id="k5">Les lectures graphiques sont tracées sur le document réponse.</label></li>
+    <li><label><input type="checkbox" id="k6">Les questions « justifier » ont une phrase avec les mots du cours.</label></li>
+    <li><label><input type="checkbox" id="k7">J'ai encadré les résultats finaux.</label></li>
+    <li><label><input type="checkbox" id="k8">J'ai relu l'énoncé : utile ou absorbée ? monophasé ou triphasé ? 50 ou 400 Hz ?</label></li>
+  </ul>
+
+  <h2 style="margin-top:48px">Les pièges classiques du prof</h2>
+  <div class="traps">
+    <p><b>Réseau avion 400 Hz.</b> ω = 2π × 400 = 2513 rad/s pour les condensateurs, pas 314.</p>
+    <p><b>Moteur 400/690 V sur 230/400 V.</b> Triangle, et le courant à utiliser est le premier de la plaque.</p>
+    <p><b>Lampes 220 V sur 220/380 V.</b> Étoile, réparties équitablement sur les 3 phases.</p>
+    <p><b>Résistance entre phases d'un stator étoile.</b> R<sub>ph</sub> = R/2, donc p<sub>Js</sub> = 1,5 R I².</p>
+    <p><b>Thyristor avec ψ > 90°.</b> Tension moyenne négative : onduleur assisté, pas une erreur de calcul.</p>
+    <p><b>DDR et contact phase-neutre.</b> Personne isolée du sol touchant les deux conducteurs : aucun déclenchement.</p>
+    <p><b>DDR 300 mA.</b> Il protège contre l'incendie, pas les personnes : un courant de 209 mA ne le fait pas déclencher.</p>
+    <p><b>Démarrage d'une MCC.</b> E = 0 car Ω = 0, donc U<sub>D</sub> = R I<sub>D</sub>, quelques volts seulement.</p>
+    <p><b>Multimètre en DC sur un créneau ±E.</b> Il affiche 0 V : c'est la moyenne.</p>
+    <p><b>Boucherot.</b> On additionne P et Q, jamais S ni les courants.</p>
+  </div>
+</div></div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<footer class="band"><div class="wrap">Révision du module réseaux électriques (chapitres 1 à 4). Contenu tiré des cours et TD fournis ; les valeurs numériques des corrections ont été recalculées.</div></footer>
+
+<script type="text/plain" id="fc-data">
+1@@Puissance active en triphasé équilibré ?@@\(P=\sqrt3\,U\,I\cos\varphi\) en W, avec U tension composée (entre phases) et I courant en ligne, quel que soit le couplage.
+1@@Puissances réactive et apparente en triphasé ?@@\(Q=\sqrt3\,UI\sin\varphi\) (var), \(S=\sqrt3\,UI\) (VA), et \(S^2=P^2+Q^2\).
+1@@Lien entre tension simple V et tension composée U ?@@\(U=\sqrt3\,V\). Réseau 230/400 V : V = 230 V, U = 400 V. Réseau avion 115/200 V : V = 115 V, U = 200 V.
+1@@Couplage étoile : tension et courant d'un récepteur ?@@Chaque récepteur est sous V et traversé par \(J=I\) (le courant en ligne).
+1@@Couplage triangle : tension et courant d'un récepteur ?@@Chaque récepteur est sous U, et \(I=\sqrt3\,J\).
+1@@Mêmes récepteurs : combien vaut \(P_\Delta/P_Y\) ?@@\(P_\Delta=3P_Y\) : en triangle chaque récepteur voit \(\sqrt3\) fois plus de tension, donc 3 fois plus de puissance.
+1@@Énoncer le théorème de Boucherot.@@Les puissances actives s'additionnent, les réactives s'additionnent algébriquement : \(P_t=\sum P_i\), \(Q_t=\sum Q_i\). Jamais les S : \(S_t=\sqrt{P_t^2+Q_t^2}\).
+1@@Q d'un récepteur connaissant P et cos φ ?@@\(Q=P\tan\varphi\). Inductif (moteur, bobine) : Q > 0. Condensateur : Q < 0. Résistance, LED : Q = 0.
+1@@Pourquoi relever le facteur de puissance ?@@À P égale, le courant en ligne baisse : moins de pertes Joule (\(3RI^2\)), moins de chute de tension, câbles et transformateur moins chargés, pas de pénalité du fournisseur.
+1@@Réactif à compenser pour passer de cos φ à cos φ' ?@@\(Q_C=P(\tan\varphi-\tan\varphi')\) ; P ne change pas.
+1@@Capacité à installer en monophasé ?@@\(C=\dfrac{Q_C}{\omega U^2}\) avec \(\omega=2\pi f\).
+1@@Capacité par condensateur en triphasé ?@@Triangle : \(C=\dfrac{Q_C}{3\omega U^2}\). Étoile : \(C=\dfrac{Q_C}{3\omega V^2}\), 3 fois plus grande, donc on préfère le triangle.
+1@@Rapport de transformation d'un transformateur ?@@\(m=\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}\). Transformateur idéal : \(I_1=m\,I_2\). La fréquence est conservée.
+1@@Courant en ligne et facteur de puissance d'une installation triphasée ?@@\(I=\dfrac{S_t}{\sqrt3\,U}\) et \(k=\dfrac{P_t}{S_t}\), avec \(S_t=\sqrt{P_t^2+Q_t^2}\) obtenu par Boucherot.
+1@@Puissances consommées par une ligne triphasée (R et L par fil) ?@@\(P_\ell=3RI^2\) et \(Q_\ell=3L\omega I^2\).
+1@@Comment trouver la tension au départ d'une ligne ?@@Boucherot sur {ligne + récepteur} donne \(S_D\), puis \(U_D=\dfrac{S_D}{\sqrt3\,I}\) (le même I traverse ligne et récepteur).
+1@@Rôle du disjoncteur et du fusible ?@@Protéger l'installation contre les surintensités (surcharges, courts-circuits) en coupant le circuit. Le fusible fond, le disjoncteur se réarme. Toujours en série avec les appareils protégés.
+1@@Comment sont branchés les appareils d'une installation domestique ?@@En dérivation entre phase et neutre : tous sous 230 V, et leurs courants s'additionnent dans la ligne principale.
+1@@Lampes 220 V sur un réseau 220/380 V : quel couplage ?@@Étoile (entre phase et neutre), puisque leur tension nominale vaut V = 220 V, avec le même nombre de lampes sur chaque phase.
+1@@Lire une tension à l'oscilloscope ?@@Période : \(T\) = divisions × base de temps, \(f=1/T\). Amplitude = divisions × calibre (V/div). Efficace d'une sinusoïde : \(U_{max}/\sqrt2\).
+2@@Rôle de l'électronique de puissance ?@@Adapter la forme de l'énergie électrique entre une source et un récepteur qui ne sont pas adaptés, avec un convertisseur statique qui travaille en commutation pour limiter les pertes.
+2@@Les 4 convertisseurs statiques ?@@Redresseur AC → DC · Onduleur DC → AC · Hacheur DC → DC réglable · Gradateur AC → AC à valeur efficace réglable.
+2@@Dipôle de tension : définition et exemples ?@@Il ne supporte pas de discontinuité de tension. Exemples : réseau, batterie d'accumulateurs, condensateur.
+2@@Dipôle de courant : définition et exemples ?@@Il ne supporte pas de discontinuité de courant. Exemples : bobine, machine à courant continu.
+2@@Comment changer la nature d'un dipôle ?@@Une bobine en série transforme un dipôle de tension en dipôle de courant. Un condensateur en parallèle transforme un dipôle de courant en dipôle de tension.
+2@@Règles d'association des sources ?@@Ne jamais court-circuiter une source de tension, ne jamais ouvrir une source de courant, ne jamais relier directement deux sources de même nature.
+2@@Qu'appelle-t-on une « source » en électronique de puissance ?@@Un dipôle qui possède au moins une réversibilité. Batterie : source de tension réversible en courant (2 quadrants). MCC : source de courant réversible en courant et en tension (4 quadrants).
+2@@États d'un interrupteur idéal ?@@Passant : \(u=0,\ i\neq0\). Bloqué : \(i=0,\ u\neq0\). Tension et courant ne coexistent jamais, donc aucune perte.
+2@@La diode ?@@Interrupteur unidirectionnel en courant, non commandable : la conduction et le blocage sont imposés par le reste du circuit.
+2@@Le thyristor ?@@Unidirectionnel en courant, commandable à la fermeture par un courant de gâchette (si \(u_{AK}>0\)), non commandable à l'ouverture : il se bloque quand son courant s'annule.
+2@@Rendre un interrupteur réversible en courant ?@@Placer deux interrupteurs en parallèle inverse (tête-bêche), par exemple 2 thyristors, ce que fait aussi un triac (gradateur).
+2@@Qu'est-ce qu'une cellule de commutation ?@@Deux interrupteurs à commandes complémentaires : l'un relie les sources, l'autre respecte la règle de la source de courant. C'est la brique de base de tout convertisseur statique.
+2@@Pont de Graëtz : tension moyenne de sortie ?@@\(\langle v_S\rangle=\dfrac{2V\sqrt2}{\pi}\approx0{,}9\,V\) (V efficace). D1 et D3 conduisent quand v > 0, D2 et D4 quand v < 0.
+2@@Facteur de puissance d'un pont de Graëtz, courant lissé ?@@\(k=\dfrac{P}{S}=\dfrac{2\sqrt2}{\pi}\approx0{,}90\).
+2@@Pont tout thyristor : tension moyenne et réversibilité ?@@\(\langle u_c\rangle=\dfrac{2V\sqrt2}{\pi}\cos\psi\). Pour \(\psi>\pi/2\), \(\langle u_c\rangle<0\) : fonctionnement en onduleur assisté, l'énergie retourne au réseau.
+2@@Pont mixte : tension moyenne et courant efficace en ligne ?@@\(\langle u_c\rangle=\dfrac{V\sqrt2}{\pi}(1+\cos\psi)\ge0\) et \(I=I_C\sqrt{\dfrac{\pi-\psi}{\pi}}\). Non réversible.
+2@@Hacheur série : tension moyenne ?@@\(\langle u\rangle=\alpha E\), \(\alpha=t_{on}/T\). De 0 à αT l'interrupteur conduit (u = E), de αT à T la diode de roue libre conduit (u = 0).
+2@@Rôle de la diode de roue libre ?@@Assurer la continuité du courant dans la charge inductive (source de courant) quand l'interrupteur s'ouvre.
+2@@Hacheur sur moteur : relation en valeurs moyennes ?@@\(\langle u_L\rangle=0\) en régime permanent, donc \(\alpha E=R\langle i\rangle+E'\). On règle la vitesse du moteur par α.
+2@@Onduleur pleine onde : séquence de commande ?@@De 0 à T/2, T1 et T4 fermés : \(u_c=+V\). De T/2 à T, T2 et T3 fermés : \(u_c=-V\). Les diodes antiparallèles laissent passer le courant réactif.
+2@@Intérêt de la commande MLI ?@@Elle repousse les harmoniques vers les hautes fréquences, filtrées par l'inductance du moteur : courant quasi sinusoïdal, pas d'à-coups de couple.
+2@@Harmonique de rang n ?@@Composante de fréquence \(f_n=n\,f\), f étant le fondamental. Le rang se calcule par \(n=f_n/f\).
+2@@Quel appareil, quelle position ?@@Valeur moyenne : voltmètre en DC. Valeur efficace d'un signal non sinusoïdal : AC+DC TRMS. Un signal alternatif symétrique mesuré en DC donne 0 V.
+2@@Oscilloscope en mode AC ?@@Il supprime la composante continue : le signal apparaît centré sur 0.
+3@@Principe d'un convertisseur électromécanique ?@@Conversion réversible électrique ↔ mécanique en passant par l'énergie électromagnétique (stockable). Inducteur (crée le champ), induit (le subit), entrefer entre stator et rotor.
+3@@FEM d'une machine à courant continu ?@@\(E=K\Phi\Omega\) ; à flux constant \(E=k\Omega\), Ω en rad/s.
+3@@Équation de l'induit en moteur ?@@\(U=E+RI\). Inducteur en excitation séparée : \(u_e=r\,i_e\).
+3@@Couple électromagnétique d'une MCC ?@@\(T_{em}=\dfrac{EI}{\Omega}=K\Phi I=kI\) à flux constant. Même k que dans E = kΩ (V·s/rad = N·m/A).
+3@@Couple utile ?@@\(T_u=T_{em}-T_p=\dfrac{P_u}{\Omega}\).
+3@@Passer de N (tr/min) à Ω ?@@\(\Omega=\dfrac{2\pi N}{60}\), ou \(\Omega=2\pi n\) avec n en tr/s.
+3@@MCC au démarrage ?@@Ω = 0 donc E = 0 : \(U_D=RI_D\). Sous pleine tension, le courant serait énorme.
+3@@Bilan des puissances d'une MCC à excitation séparée ?@@\(P_{abs}=UI+u_ei_e\) → pertes Joule inducteur \(u_ei_e\) et induit \(RI^2\) → \(P_{em}=EI\) → pertes fer et méca → \(P_u=T_u\Omega\). \(\eta=P_u/P_{abs}\).
+3@@Faire varier la vitesse d'une MCC à excitation séparée ?@@\(\Omega=\dfrac{U-RI}{k}\) : on agit sur U (hacheur, redresseur commandé) ou sur le flux par \(i_e\).
+3@@Inconvénients de l'excitation séparée ?@@Si \(i_e\) s'annule la machine s'emballe, il faut deux alimentations, et la puissance d'excitation est perdue.
+3@@MCC à excitation série ?@@\(T_{em}=K'I^2\) : fort couple au démarrage (traction). Emballement à vide, quasi inutilisable en génératrice. \(U=(R+r)I+E\).
+3@@Vitesse de synchronisme (Ferraris) ?@@\(n_s=\dfrac{f}{p}\) en tr/s, \(N_s=\dfrac{60f}{p}\) en tr/min, p = nombre de paires de pôles (pôles = 2p).
+3@@Vitesses de synchronisme à 50 Hz ?@@p = 1 : 3000 · p = 2 : 1500 · p = 3 : 1000 · p = 4 : 750 tr/min.
+3@@Trouver p à partir de la vitesse nominale d'une MAS ?@@Prendre la vitesse de synchronisme juste au-dessus : 1465 tr/min → 1500 → p = 2 ; 990 tr/min → 1000 → p = 3.
+3@@Définition du glissement ?@@\(g=\dfrac{n_s-n}{n_s}\), quelques % en nominal. Moteur : 0 < g ≤ 1. Génératrice hypersynchrone : g < 0.
+3@@Pourquoi une MAS ne tourne-t-elle jamais à n<sub>s</sub> en moteur ?@@Loi de Lenz : à n = n<sub>s</sub>, le rotor ne voit plus de variation de flux, donc plus de courant induit, donc plus de couple.
+3@@Choisir le couplage d'une MAS ?@@La plus petite tension de la plaque est celle d'un enroulement. Égale à U du réseau : triangle. Égale à V : étoile. 400/690 V sur 230/400 V → triangle ; 230/400 V sur 230/400 V → étoile.
+3@@Bilan des puissances d'une MAS ?@@\(P_{abs}=\sqrt3UI\cos\varphi\) → p<sub>js</sub>, p<sub>fer</sub> → \(P_{tr}=T_{em}\Omega_s\) → \(p_{jr}=gP_{tr}\) → \(P_m=(1-g)P_{tr}\) → p<sub>méca</sub> → \(P_u=T_u\Omega\).
+3@@Caractéristique mécanique d'une MAS dans sa zone utile ?@@Pratiquement une droite : le couple est proportionnel au glissement. Elle coupe T = 0 en n = n<sub>s</sub>.
+3@@Effet d'un variateur à U/f constant ?@@La caractéristique se translate parallèlement (même pente), avec \(n_s'=f'/p\) : on change la vitesse en gardant le couple disponible.
+3@@Structure d'un variateur pour MAS ?@@Redresseur à diodes (AC/DC) → condensateur de filtrage → absorbeur (hacheur + résistance de freinage) → onduleur MLI (DC/AC) à U/f constant.
+3@@Démarrer une MAS sans pointe de courant ?@@Étoile-triangle (moteur prévu en triangle), rhéostat rotorique (rotor bobiné), rhéostat statorique (peu utilisé), alternostat, variateur U/f (solution moderne).
+3@@Machine synchrone : rôle du rotor ?@@Créer un champ d'intensité constante (aimant, ou électroaimant alimenté en continu) qui, entraîné, devient tournant. Il tourne exactement à n<sub>s</sub>.
+3@@FEM d'un alternateur synchrone ?@@\(E=K_p\,N\,f\,\hat\phi\) : elle augmente avec l'excitation (flux) et avec la vitesse (f = p n).
+3@@Rotor à pôles lisses ou saillants ?@@Lisses : grande vitesse, turboalternateurs des centrales thermiques et nucléaires (3000 tr/min). Saillants : faible vitesse, centrales hydrauliques, groupes électrogènes.
+3@@Coupler un alternateur sur le réseau ?@@Entraîner près de n<sub>s</sub>, régler la tension par le courant d'excitation, vérifier l'ordre des phases avec les lampes, fermer l'interrupteur quand les lampes sont éteintes.
+3@@Génératrice hypersynchrone ?@@MAS entraînée au-dessus de n<sub>s</sub> (g < 0) : le couple devient négatif et elle renvoie de l'énergie, comme une éolienne.
+3@@Principal avantage du moteur asynchrone ?@@Sa robustesse : pas de système balais/collecteur. L'électronique de puissance l'a rendu facilement réglable en vitesse.
+4@@Les 3 grands types de risques électriques ?@@Électrisation/électrocution (courant dans le corps), arc électrique (jusqu'à 20 000 °C, éclats, surpression), incendie (20 à 25 % des incendies industriels).
+4@@Quel courant peut être mortel pour le cœur ?@@30 mA peut suffire. Le danger dépend du couple intensité × durée, lu sur la courbe des zones.
+4@@Les 4 zones de la courbe CEI (15 à 100 Hz) ?@@Zone 1 : aucune réaction. Zone 2 : aucun effet dangereux. Zone 3 : contractions musculaires, difficultés respiratoires, pas de dommage organique. Zone 4 : arrêt du cœur, de la respiration, blessures graves.
+4@@Causes principales des accidents électriques ?@@Défauts d'isolement, surcharges, courts-circuits, erreurs humaines (1re cause en maintenance : pas de consignation, pas d'EPI), défauts de protection.
+4@@Que définit un régime de neutre ?@@La liaison du neutre à la terre et celle des masses. Il fixe la sécurité des personnes, la continuité de service et les protections à installer (NF C 15-100).
+4@@Que signifient les deux lettres TT, TN, IT ?@@1re lettre, le neutre : T relié à la terre, I isolé ou impédant. 2e lettre, les masses : T reliées à une terre locale, N reliées au neutre par le PE.
+4@@Régime TT ?@@Neutre à la terre, masses à une terre locale distincte. Courant de défaut faible : \(I_d=\dfrac{V}{R_N+R_A}\). Protection par DDR (30 ou 300 mA), coupure au 1er défaut. Habitat, tertiaire.
+4@@Régime TN ?@@Neutre et masses à la même terre, retour du défaut par le PE (ou PEN). Un défaut est un court-circuit, courant de l'ordre du kA, coupé au 1er défaut par disjoncteur ou fusible. Industrie. TN-C interdit en informatique et hôpitaux.
+4@@Régime IT ?@@Neutre isolé (ou forte impédance). Au 1er défaut le réseau continue de fonctionner, le défaut est signalé par un CPI. Au 2e défaut, court-circuit et coupure. Hôpitaux, pétrochimie, ATEX. Plus coûteux.
+4@@Tension de contact en TT ?@@\(U_C=R_A\,I_d\) (terre des masses × courant de défaut). Dangereuse au-delà de 50 V en local sec.
+4@@Principe d'un disjoncteur différentiel (DDR) ?@@Il compare le courant de phase et celui du neutre, et déclenche si \(|I_P-I_N|\ge I_{\Delta n}\), c'est-à-dire s'il y a une fuite vers la terre.
+4@@Une personne isolée du sol touche la phase ET le neutre : le DDR coupe-t-il ?@@Non : le courant ressort par le neutre, \(I_P=I_N\), aucune fuite. Pas de déclenchement, danger mortel.
+4@@Résistance maximale d'une personne pour qu'un DDR 30 mA coupe sous 230 V ?@@\(R_0=\dfrac{230}{0{,}030}\approx7{,}7\ \text{k}\Omega\).
+4@@Calculer le courant qui traverse le corps ?@@\(I=\dfrac{U}{R_{trajet}}\) : additionner les résistances en série sur le trajet (bras, tronc, jambes), jambes en parallèle si pieds nus.
+4@@Pourquoi bras et jambes sont-ils très résistants et le tronc peu ?@@\(R=\rho\dfrac{L}{S}\) : membres longs et fins, R élevée ; tronc court et de grande section, R faible.
+4@@Pourquoi un oiseau posé sur une ligne haute tension ne risque rien ?@@Ses deux pattes sont au même potentiel : aucune différence de potentiel, donc aucun courant ne le traverse.
+4@@Déclencheur thermique ou magnétique ?@@Thermique : surcharges, temps inverse (plus le courant est fort, plus il coupe vite). Magnétique : courts-circuits, quasi instantané au-delà d'un seuil (≈ 12 I<sub>n</sub> sur la courbe GV2 du TD).
+4@@Choisir le calibre d'une protection ?@@Calculer le courant d'emploi, puis prendre le calibre normalisé juste au-dessus. 4,33 A avec des calibres 1, 3, 5 A → 5 A.
+4@@Qui coupe, et quand, selon le régime ?@@TT : DDR au 1er défaut. TN : protection contre les surintensités au 1er défaut. IT : rien au 1er (alarme du CPI), surintensités au 2e.
+</script>
+
+<script>
+{
+const CH={1:'Ch.1 · Réseaux',2:'Ch.2 · Électronique de puissance',3:'Ch.3 · Machines',4:'Ch.4 · Risques & neutre'};
+const KEY='relec-ds-v1';
+let S={k:{},a:{},d:{},c:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'})}catch(e){}};
+
+/* parse flashcards */
+const per={1:0,2:0,3:0,4:0};
+const cards=$('fc-data').textContent.trim().split('\n').filter(l=>l.trim()).map(l=>{const [c,q,a]=l.split('@@');const ch=+c;per[ch]++;return{id:'c'+ch+'-'+per[ch],ch,q,a}});
+
+/* chips */
+function chips(el,cb,init){
+  const opts=[['all','Tous les chapitres'],['1','Ch.1 Réseaux'],['2','Ch.2 Électronique de puissance'],['3','Ch.3 Machines'],['4','Ch.4 Risques & neutre']];
+  el.innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===init}">${t}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});
+  return v=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))};
+}
+
+/* flashcards */
+let F={ch:'all',only:false,hide:false,order:cards.map((_,i)=>i),pos:0};
+let deck=[];
+const card=$('card');
+function build(keepId){
+  deck=F.order.map(i=>cards[i]).filter(c=>(F.ch==='all'||c.ch==+F.ch)&&(!F.only||S.a[c.id])&&(!F.hide||!S.k[c.id]));
+  if(keepId){const j=deck.findIndex(c=>c.id===keepId);F.pos=j<0?Math.min(F.pos,deck.length-1):j}
+  if(F.pos>=deck.length)F.pos=0;if(F.pos<0)F.pos=0;
+  show();
+}
+function show(){
+  const has=deck.length>0;
+  $('empty').style.display=has?'none':'block';
+  $('stage').style.display=has?'':'none';$('grade').style.display=has?'':'none';
+  $('count').textContent=has?`${F.pos+1} / ${deck.length}`:'0 / 0';
+  if(!has)return;
+  const c=deck[F.pos];
+  card.classList.remove('flip');
+  const cls='tag t'+c.ch;
+  $('fTag').textContent=CH[c.ch];
+  $('bTag').textContent=S.k[c.id]?'Tu la savais':S.a[c.id]?'À revoir':CH[c.ch];
+  $('bTag').className=cls;
+  $('fQ').innerHTML=c.q;$('bA').innerHTML=c.a;
+  tex(card);
+}
+const flip=()=>card.classList.toggle('flip');
+const move=d=>{if(!deck.length)return;F.pos=(F.pos+d+deck.length)%deck.length;show()};
+function grade(ok){
+  if(!deck.length)return;const c=deck[F.pos];
+  if(ok){S.k[c.id]=1;delete S.a[c.id]}else{S.a[c.id]=1;delete S.k[c.id]}
+  save();prog();
+  const before=deck.length;
+  const next=deck[(F.pos+1)%deck.length];
+  deck=F.order.map(i=>cards[i]).filter(x=>(F.ch==='all'||x.ch==+F.ch)&&(!F.only||S.a[x.id])&&(!F.hide||!S.k[x.id]));
+  if(deck.length<before&&deck.length){const j=deck.indexOf(next);F.pos=j<0?0:j;show()}else if(!deck.length){show()}else{move(1)}
+}
+card.addEventListener('click',flip);
+$('good').onclick=()=>grade(true);$('bad').onclick=()=>grade(false);
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('onlyAgain').onchange=e=>{F.only=e.target.checked;F.pos=0;build()};
+$('hideKnown').onchange=e=>{F.hide=e.target.checked;F.pos=0;build()};
+$('shuffle').onclick=()=>{const o=F.order;for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}F.pos=0;build()};
+const setFc=chips($('fcChips'),v=>{F.ch=v;F.pos=0;build()},'all');
+document.addEventListener('keydown',e=>{
+  if(view!=='flashcards'||/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}
+  else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);
+  else if(e.key==='1')grade(false);else if(e.key==='2')grade(true);
+});
+
+/* progress */
+function prog(){
+  $('progress').innerHTML=[1,2,3,4].map(ch=>{const ids=cards.filter(c=>c.ch===ch).map(c=>c.id);const k=ids.filter(i=>S.k[i]).length,a=ids.filter(i=>S.a[i]).length,n=ids.length;
+    return `<div class="pbar"><div class="row"><span>${CH[ch]}</span><span class="mut">${k} / ${n}</span></div><div class="trk"><div class="ok" style="width:${k/n*100}%"></div><div class="ag" style="width:${a/n*100}%"></div></div></div>`}).join('');
+}
+$('resetAll').onclick=()=>{S.k={};S.a={};save();prog();build()};
+
+/* formulaire */
+const fms=$('fm-data').textContent.trim().split('\n').filter(l=>l.trim()).map(l=>{const [c,n,f,x]=l.split('@@');return{ch:+c,n,f,x}});
+let FM={ch:'all',q:''};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function fmRender(){
+  const q=norm(FM.q.trim());
+  const out=[1,2,3,4].filter(ch=>FM.ch==='all'||+FM.ch===ch).map(ch=>{
+    const items=fms.filter(m=>m.ch===ch&&(!q||norm(m.n+' '+m.x+' '+m.f).includes(q)));
+    if(!items.length)return'';
+    return `<div class="fmch"><h3><span class="tag t${ch}">Ch.${ch}</span> ${CH[ch].split('· ')[1]}</h3><div class="fmgrid">${items.map(m=>`<div class="fm"><div class="n">${m.n}</div><div class="f">\\[${m.f}\\]</div><div class="x">${m.x}</div></div>`).join('')}</div></div>`}).join('');
+  $('fmOut').innerHTML=out||'<p class="mut" style="margin-top:24px">Aucune formule ne correspond à cette recherche.</p>';
+  tex($('fmOut'));
+}
+$('fmSearch').addEventListener('input',e=>{FM.q=e.target.value;fmRender()});
+chips($('fmChips'),v=>{FM.ch=v;fmRender()},'all');
+
+/* methodes */
+chips($('mChips'),v=>{document.querySelectorAll('#v-methodes .mch').forEach(s=>s.style.display=(v==='all'||s.dataset.ch===v)?'':'none')},'all');
+
+/* exercices */
+const exos=[...document.querySelectorAll('.exo')];
+function exCount(){const d=exos.filter(e=>S.d[e.id]).length;$('exDone').textContent=`${d} / ${exos.length} maîtrisés`}
+exos.forEach(ex=>{
+  const steps=[...ex.querySelectorAll('.steps li')];
+  const nb=ex.querySelector('.n'),cb=ex.querySelector('.dn');
+  const upd=()=>{const k=steps.filter(s=>s.classList.contains('on')).length;nb.textContent=k===0?'Correction : étape 1':k<steps.length?`Étape suivante (${k+1}/${steps.length})`:'Correction complète';nb.disabled=k===steps.length};
+  ex.querySelector('.h').onclick=e=>{const h=ex.querySelector('.hintb');h.classList.toggle('on');e.target.textContent=h.classList.contains('on')?'Masquer l\'indice':'Voir un indice'};
+  nb.onclick=()=>{const s=steps.find(s=>!s.classList.contains('on'));if(s){s.classList.add('on');tex(s)}upd()};
+  ex.querySelector('.a').onclick=()=>{steps.forEach(s=>s.classList.add('on'));tex(ex);upd()};
+  cb.checked=!!S.d[ex.id];ex.classList.toggle('done',cb.checked);
+  cb.onchange=()=>{if(cb.checked)S.d[ex.id]=1;else delete S.d[ex.id];ex.classList.toggle('done',cb.checked);save();exCount()};
+  ex.addEventListener('toggle',()=>{if(ex.open)tex(ex)});
+  upd();
+});
+exCount();
+chips($('exChips'),v=>{exos.forEach(e=>e.style.display=(v==='all'||e.dataset.ch===v)?'':'none')},'all');
+
+/* checklist */
+document.querySelectorAll('#check input').forEach(i=>{i.checked=!!S.c[i.id];i.onchange=()=>{if(i.checked)S.c[i.id]=1;else delete S.c[i.id];save()}});
+
+/* routing */
+const views=['accueil','flashcards','formulaire','methodes','exercices','vingt'];
+let view='accueil';
+function route(){
+  const h=location.hash.slice(1);view=views.includes(h)?h:'accueil';
+  views.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+document.querySelectorAll('#chain a').forEach(a=>{
+  const go=e=>{e.preventDefault();F.ch=a.dataset.ch;F.pos=0;setFc(F.ch);build();if(location.hash!=='#flashcards')location.hash='flashcards';else route()};
+  a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});
+});
+
+prog();build();fmRender();route();
+window.__texAll=()=>{['v-methodes','v-exercices','v-vingt','stage','fmOut'].forEach(i=>tex($(i)))};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>try{window.__texAll&&window.__texAll()}catch(e){}</script>
+</body>
+</html>
